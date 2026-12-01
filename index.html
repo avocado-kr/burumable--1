@@ -139,6 +139,32 @@ body.touch #shopPrompt{cursor:pointer}
 .shopItem.eq{border-color:#4ade80;background:rgba(74,222,128,.15)}
 .shopItem.poor{opacity:.5}
 .shopItem.taken{opacity:.35;cursor:not-allowed}
+#timeStopFx{position:fixed;inset:0;pointer-events:none;z-index:4;display:none;background:radial-gradient(ellipse at center,rgba(56,189,248,0) 45%,rgba(30,64,175,.45) 100%);box-shadow:inset 0 0 0 4px rgba(125,211,252,.6);animation:tsPulse 2s ease-in-out infinite}
+#timeStopFx .ts{position:absolute;top:118px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(15,23,42,.85);color:#e0f2fe;font-weight:800;font-size:14px;white-space:nowrap;border:1px solid rgba(125,211,252,.6)}
+#demonFx{position:fixed;inset:0;pointer-events:none;z-index:4;display:none;background:radial-gradient(ellipse at center,rgba(127,29,29,0) 40%,rgba(127,29,29,.55) 100%);box-shadow:inset 0 0 0 4px rgba(239,68,68,.65);animation:tsPulse 2s ease-in-out infinite}
+#demonFx .dm{position:absolute;top:118px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);padding:8px 16px;border-radius:999px;background:rgba(17,17,17,.9);color:#fecaca;font-weight:800;font-size:14px;text-align:center;border:1px solid rgba(239,68,68,.7)}
+@keyframes tsPulse{50%{box-shadow:inset 0 0 0 8px rgba(125,211,252,.35)}}
+/* 🚔 탈옥 미션 (3D 미션 공간 위에 뜨는 안내·버튼) */
+#mission{position:fixed;inset:0;z-index:22;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,.62);padding:16px;user-select:none;-webkit-user-select:none}
+#mission.clear{background:none;pointer-events:none}
+#mission.clear .mhud,#mission.clear .mbottom,#mission.clear .spoonUI,#mission.clear button,#mission.clear input{pointer-events:auto}
+#mFade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .4s;z-index:40}
+.mbox{width:min(560px,100%);text-align:center}
+.mbox h3{margin:4px 0 10px;font-size:21px}
+.mres{font-size:60px;line-height:1.1}
+.mhud{position:absolute;top:14px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:14px;background:rgba(15,23,42,.86);color:#fff;font-weight:800;text-align:center;font-size:15px;max-width:calc(100vw - 24px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.mhud b{color:var(--accent)}
+.mhud .mt{font-size:24px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
+.mhud small{color:#cbd5e1;font-weight:600}
+.mbottom{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));text-align:center}
+.mbottom input{width:100%;font:inherit;font-size:20px;padding:12px;border-radius:12px;border:2px solid var(--accent);background:rgba(15,23,42,.92);color:#fff;text-align:center}
+.mbar{width:min(320px,80vw);height:14px;border-radius:99px;background:rgba(15,23,42,.8);overflow:hidden;margin:8px auto 0}
+.mbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fbbf24,#4ade80);transition:width .08s}
+.spoonUI{position:fixed;inset:0;cursor:pointer;touch-action:manipulation}
+.laneBtns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.laneBtns .btn{padding:14px 0;font-size:18px;touch-action:manipulation}
+.laneBtns .btn.hit{filter:brightness(1.5)}
+.mPrompt{display:inline-block;padding:12px 22px;font-size:17px;animation:qpop 1.2s ease-in-out infinite}
 .tag.job{background:rgba(251,191,36,.18);color:#fde68a;white-space:nowrap}
 .shopItem:hover{filter:brightness(1.2)}
 #shopWrap{z-index:21}
@@ -146,7 +172,7 @@ body.touch #shopPrompt{cursor:pointer}
 #itemBtns .btn{padding:9px 12px;font-size:13.5px}
 /* 모바일 조작: 가상 조이스틱 + 점프 버튼 */
 #touchCtl{display:none}
-body.touch.inLobby #touchCtl.on{display:block}
+body.touch.inLobby #touchCtl.on,body.touch.inMission #touchCtl.on{display:block}
 #joy{position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(15,23,42,.45);border:2px solid rgba(255,255,255,.25);z-index:8;touch-action:none}
 #joyKnob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none}
 #jumpBtn{position:fixed;right:calc(22px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(251,191,36,.85);color:#1f1300;font:900 15px/1.2 inherit;z-index:8;touch-action:none;box-shadow:0 4px 0 #b45309}
@@ -315,6 +341,11 @@ const PALETTE = [
   ['#8e24aa', '보라'], ['#ec407a', '분홍'], ['#00acc1', '하늘'], ['#6d4c41', '갈색'], ['#c0ca33', '연두'],
 ];
 const PCOLORS = PALETTE.slice(0, 5).map(c => c[0]);
+// 색이 겹칠 때: 상점의 무료(기본) 색 중 아직 안 쓰는 색을 랜덤으로 하나 고름 (남는 색이 없으면 undefined)
+function randomFreeColor(isUsed) {
+  const left = PALETTE.map(x => x[0]).filter(h => !isUsed(h));
+  return left[Math.floor(Math.random() * left.length)];
+}
 // 컴퓨터 이름 (바꿀 수 없음) — 컴퓨터 플레이어에게 순서대로 붙음
 const AI_NAMES = ['쀏(ai)', 'ai아닌척 하는 ai', 'ai인데요?', '컴퓨터 4', '컴퓨터 5'];
 const GC = {A:'#ef5350',B:'#ec407a',C:'#ab47bc',D:'#5c6bc0',E:'#29b6f6',F:'#26a69a',G:'#9ccc65',H:'#ffa726'};
@@ -618,6 +649,19 @@ const dice = [0, 1].map(k => {
   scene.add(m); return m;
 });
 const UP = {1: [0, 0], 6: [Math.PI, 0], 2: [0, Math.PI / 2], 5: [0, -Math.PI / 2], 3: [-Math.PI / 2, 0], 4: [Math.PI / 2, 0]};
+// 🌈 무지개 도우미가 던지는 세 번째 주사위 (무지개 무늬)
+function rainbowFaceTex(n) {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 128, 128);
+  ['#ff5252', '#ffa726', '#ffee58', '#66bb6a', '#42a5f5', '#7e57c2'].forEach((col, i) => gr.addColorStop(i / 5, col));
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  g.fillStyle = '#ffffff'; g.strokeStyle = '#1f2937'; g.lineWidth = 3;
+  PIPS[n].forEach(([x, y]) => { g.beginPath(); g.arc(x * 128, y * 128, n === 1 ? 17 : 11.5, 0, Math.PI * 2); g.fill(); g.stroke(); });
+  return canvasTex(c);
+}
+const rainbowDie = new THREE.Mesh(roundedBoxGeo(DS, DS * 0.15, 16), FACE_ORDER.map(n => new THREE.MeshStandardMaterial({map: rainbowFaceTex(n), roughness: 0.35})));
+rainbowDie.castShadow = true; rainbowDie.rotation.order = 'YXZ'; rainbowDie.visible = false; scene.add(rainbowDie);
 
 // ---- 재질 캐시
 const matCache = {};
@@ -957,7 +1001,9 @@ function makeFlag(color) {
 function updateTile(i, pop) {
   const t = TILES[i], o = tileObjs[i];
   const owner = t.owner != null ? players[t.owner] : null;
-  o.baseMat.color.set(owner ? owner.color : '#d7ccc8');
+  // 😈 악마 모드: 땅이 검은색·빨간색으로 번갈아 바뀜 (주인 색 테두리와 건물은 그대로)
+  o.baseMat.color.set(owner ? owner.color : demonMode ? (i % 2 ? '#b71c1c' : '#111111') : '#d7ccc8');
+  o.labMat.color.set(demonMode ? (i % 2 ? '#ff5a5a' : '#5a5a5a') : '#ffffff');
   while (o.deco.children.length) o.deco.remove(o.deco.children[0]);
   if (!owner) return;
   if (t.type === 'tour') {
@@ -1154,7 +1200,8 @@ function animate(now) {
   camera.position.set(cam.target.x + cam.r * sp * Math.sin(cam.theta), cam.target.y + cam.r * Math.cos(cam.phi), cam.target.z + cam.r * sp * Math.cos(cam.theta));
   camera.lookAt(cam.target);
   if (shakeAmt > 0) camera.position.add(new THREE.Vector3(rand(-1, 1), rand(-1, 1), rand(-1, 1)).multiplyScalar(shakeAmt));
-  if (lobbyOn) { lobbyTick(now); renderer.render(lobbyScene, lobbyCam); }
+  if (mOn) { mFrame(now); renderer.render(mScene, mCam); } // 🚔 탈옥 미션 공간
+  else if (lobbyOn) { lobbyTick(now); renderer.render(lobbyScene, lobbyCam); }
   else renderer.render(scene, camera);
 }
 const marker = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.3, 4),
@@ -1340,7 +1387,7 @@ function modal(html, buttons, opts = {}) {
       const tick = () => {
         const left = Math.ceil((end - Date.now()) / 1000);
         if (left <= 0) return close(opts.autoValue ?? null);
-        cd.textContent = `⏱ ${left}초 안에 고르지 않으면 자동으로 패스!`;
+        cd.textContent = `⏱ ${left}초 안에 고르지 않으면 ${opts.countdownWhat || '자동으로 패스!'}`;
       };
       tick(); cdIv = setInterval(tick, 250);
     }
@@ -1354,9 +1401,9 @@ function updateUI() {
     const n = TILES.filter(t => t.owner === p.id).length;
     return `<div class="pcard panel ${p === active ? 'active' : ''} ${p.bankrupt ? 'dead' : ''}" style="border-left-color:${p.color}">
       <div class="pname"><span class="dot" style="background:${p.color}"></span>${esc(p.name)} ${jobTag(p.job)}
-        ${p.ai ? '<span class="tag">AI</span>' : ''}${p.left ? '<span class="tag gray">나감</span>' : ''}${NET && isLocal(p) ? '<span class="tag" style="background:#78350f;color:#fde68a">나</span>' : ''}${p.bankrupt ? '<span class="tag red">파산</span>' : ''}${p.island > 0 ? `<span class="tag blue">🏝️ 휴식</span>` : ''}${p.jail > 0 ? `<span class="tag gray">🚔 ${p.jail}</span>` : ''}${p.ghost > 0 ? `<span class="tag" style="background:#4c1d95;color:#e9d5ff">👻 ${p.ghost}</span>` : ''}</div>
+        ${p.ai ? '<span class="tag">AI</span>' : ''}${p.left ? '<span class="tag gray">나감</span>' : ''}${NET && isLocal(p) ? '<span class="tag" style="background:#78350f;color:#fde68a">나</span>' : ''}${p.bankrupt ? '<span class="tag red">파산</span>' : ''}${p.island > 0 ? `<span class="tag blue">🏝️ 휴식</span>` : ''}${p.jail > 0 ? `<span class="tag gray">🚔 ${p.jail}</span>` : ''}${p.ghost > 0 ? `<span class="tag" style="background:#4c1d95;color:#e9d5ff">👻 ${p.ghost}</span>` : ''}${p.backing ? '<span class="tag" style="background:#5b21b6;color:#ede9fe">⏪ 뒤로 가는 중</span>' : ''}</div>
       <div class="cash">${fmt(p.cash)}</div>
-      <div class="sub">총자산 ${fmt(assetOf(p))} · 땅 ${n}개${p.freePass ? ' · 🎫' + p.freePass : ''}${p.tacos ? ' · 🌮' + p.tacos : ''}${p.lemonade ? ' · 🍋' + p.lemonade : ''}</div>
+      <div class="sub">총자산 ${fmt(assetOf(p))} · 땅 ${n}개${p.freePass ? ' · 🎫' + p.freePass : ''}${p.tacos ? ' · 🌮' + p.tacos : ''}${p.lemonade ? ' · 🍋' + p.lemonade : ''}${p.helpers ? ' · 🌈' + p.helpers : ''}</div>
     </div>`;
   }).join('');
   const iu = itemUser();
@@ -1419,6 +1466,7 @@ const autoRoll = true; // 주사위는 항상 자동으로 굴림
 
 // 업그레이드 창 (오른쪽, 사람 플레이어에게만 표시 · 클릭으로만 조작)
 let upResolver = null;
+const UPGRADE_TIME_LIMIT = 10; // 업그레이드 창 제한 시간(초): 지나면 자동으로 턴 넘기기
 function waitUpgradeChoice(p, t, next, cost) {
   const can = p.cash >= cost;
   const mono = hasMonopoly(t) ? 1.5 : 1;
@@ -1438,14 +1486,25 @@ function waitUpgradeChoice(p, t, next, cost) {
     <button class="btn gold bigBtn ${can ? 'pulse' : ''}" id="upGo" ${can ? '' : 'disabled'}>⬆ ${LV_EMOJI[next]} ${LV[next]} 짓기<br><small>${fmt(cost)}</small></button>
     ${can ? '' : '<div class="upWarn">돈이 부족해 더 올릴 수 없어요</div>'}
     <button class="btn red bigBtn ${can ? '' : 'pulse'}" id="upEnd">⏭ ${pendingDouble ? '그만하기 (더블: 한 번 더 굴리기)' : '턴 넘기기'}</button>
+    <div class="upNote" id="upTimer"></div>
     <div class="upNote">턴을 넘기거나 9단계(학교)가 될 때까지<br>다음 사람은 주사위를 굴릴 수 없습니다</div>`;
   panel.classList.add('show');
   $('#rollBtn').disabled = true;
   $('#diceResult').textContent = '🏗️ 오른쪽 창에서 업그레이드하세요';
   return new Promise(r => {
-    upResolver = v => { upResolver = null; r(v); };
+    let iv = null;
+    upResolver = v => { clearInterval(iv); upResolver = null; r(v); };
     $('#upGo').onclick = () => can && upResolver && upResolver('up');
     $('#upEnd').onclick = () => upResolver && upResolver('end');
+    // 10초 동안 아무것도 안 누르면 자동으로 턴 넘기기 (한 단계 올릴 때마다 다시 10초)
+    const end = Date.now() + UPGRADE_TIME_LIMIT * 1000;
+    const tick = () => {
+      if (!upResolver) return clearInterval(iv);
+      const left = Math.ceil((end - Date.now()) / 1000);
+      if (left <= 0) return upResolver('end');
+      $('#upTimer').innerHTML = `<b style="color:#fbbf24">⏱ ${left}초 뒤 자동으로 턴 넘기기</b>`;
+    };
+    tick(); iv = setInterval(tick, 250);
   });
 }
 function closeUpgradePanel() { $('#upPanel').classList.remove('show'); }
@@ -1474,9 +1533,10 @@ $('#helpBtn').onclick = () => $('#modalWrap').style.display !== 'flex' && modal(
   <li>단계: 1 땅 → 2 깃발 → 3 집 → 4 빌딩 → 5 아파트 → 6 상점 → 7 마트 → 8 학원 → 9 학교 → <b>10 랜드마크</b></li>
   <li>건설비: 2단계 +5만, 3~4단계 +10만, 5~9단계 +30만. 10단계는 행운 카드(15%)로만!</li>
   <li>남의 땅에서는 통행료를 내고, <b>2배 가격으로 인수</b>할 수 있어요 (랜드마크는 인수 불가).</li>
-  <li><b>🚔 감옥</b>: 3턴 동안 수감, 더블이 나와야만 탈출. <b>🏝️ 섬</b>: 레모네이드를 받고 1턴 휴식. <b>🚌 버스</b>: 원하는 칸으로 무료 이동 (가장 가까운 길: 대각선·뒤로).</li>
+  <li><b>🚔 감옥</b>: 3턴 동안 수감, 더블이 나와야 탈출. 감옥 턴마다 50% 확률로 <b>탈옥 미션</b>(✍️받아쓰기 · 🥄숟가락 땅굴 · 🎈풍선 · 🚪문 고르기 · 🤸파쿠르)이 나오고, 성공하면 바로 탈옥! <b>🏝️ 섬</b>: 레모네이드를 받고 1턴 휴식. <b>🚌 버스</b>: 원하는 칸으로 무료 이동 (가장 가까운 길: 대각선·뒤로).</li>
   <li>출발지를 지나거나 도착하면 월급 <b>100만원</b>!</li>
-  <li>행운 카드는 18종 중 무작위! 🎰복권(10%), 🏆랜드마크(15%), 🤬책상 뒤집기(1%), ☢️핵폭탄(1%), ☠️즉사(5%), 👻귀신❤️you(10%), 🤑나는 부자가 될 거야(10%), 🔄대역전(1등↔꼴등 돈 바꾸기, 10%), ⏪뒤로 가기(3~1000칸) 등</li>
+  <li>행운 카드는 22종 중 무작위! 🎰복권(10%), 🏆랜드마크(15%), 🤬책상 뒤집기(1%), ☢️핵폭탄(1%), ☠️즉사(5%), 👻앞으로 가라고?거절!(10%), 🤑나는 부자가 될 거야(10%), 💰모두에게 1억 주기(0.5%), 🌀도르마무!(모두 출발지로, 월급 없음, 20%), 🔄나도 1등할거야!(1등↔꼴등 돈 바꾸기, 10%), 🌈내가 도와줄게!!!!!!!(원할 때 주사위 3개, 20%), ⏸타임스톱(나만 2번 더 굴리기, 35%), ⏪급할수록 돌아가야되(3~1000칸) 등</li>
+  <li><b>😈 악마 모드</b> (3번 방): 모두의 턴이 지날 때마다 10% 확률로 발동! 땅이 검은색·빨간색으로 바뀌고 나가는 돈(통행료·세금·벌금·땅·건물·인수)이 1.5배. 행운 카드는 안 좋은 카드(즉사·핵폭탄·책상 뒤집기 제외)가 60%, <b>✨정화!</b>가 40% — 정화!가 나오면 원래 모드로 돌아가요.</li>
   <li>🌮 타코는 [타코 먹기]로 +10만원, 🍋 레모네이드는 [레모네이드 마시기]로 +5만원!</li>
   <li>💼 직업(로비 상점에서 구매): 🐣뉴비 · 💼회사원(월급×1.35) · 🥄흙수저(복권·타코 등 돈×2) · 🤡광대(내 카드가 모두에게) · 🎅산타(10% 주사위×2) · 📹유튜버(누가 굴릴 때 20% 50만원) · 🛒마트 직원(딱 7단계(마트) 건물이 있으면 매 턴 70만원) · 💰금수저(버는 돈·잃는 돈 ×2). 컴퓨터는 무작위 직업!</li>
   <li>🪙 코인: 1등 100코인, 나머지는 꼴등 10코인부터 순위가 하나 오를 때마다 +10코인. 로비 상점에서 꾸미기를 살 수 있어요.</li>
@@ -1530,16 +1590,33 @@ async function goShortest(p, to) {
   if (p.pawn.userData.lemon) p.pawn.userData.armL.rotation.x = -0.6;
   p.pos = to;
 }
-// 아주 많이 뒤로: 40칸마다 한 바퀴는 회오리로 한 번에, 나머지는 한 칸씩
-async function moveBackMany(p, n) {
-  const laps = Math.floor(n / 40), rest = n % 40;
-  if (laps > 0) {
-    toast(`🌀 ${p.name} 판을 거꾸로 ${laps}바퀴!`);
-    const c = p.pawn.position.clone();
-    await tween(Math.min(3000, 700 + laps * 90) * SPEED, k => { p.pawn.rotation.y = -k * Math.min(laps, 12) * Math.PI * 2; p.pawn.position.y = c.y + Math.sin(k * Math.PI) * 1.6; });
-    p.pawn.position.copy(c); p.pawn.rotation.y = 0;
-  }
-  for (let k = 0; k < rest; k++) { const to = (p.pos + 39) % 40; await hop(p, to, rest > 12 ? 110 : 190); p.pos = to; }
+// 아주 많이 뒤로: 건너뛰지 않고 한 칸씩 쭉 뒤로 감 (한 바퀴 40칸 = 1.5초)
+const BACK_LAP_MS = 1500;
+// ctl: {cancel} — cancel이 true가 되면 애니메이션을 멈춤 (p.pos는 시작할 때 바로 도착 칸으로 정해짐)
+async function moveBackMany(p, n, ctl = {}) {
+  if (n <= 0) return;
+  const start = p.pos, tileAt = k => ((start - k) % 40 + 40) % 40;
+  p.pos = tileAt(n);
+  if (n >= 40) toast(`⏪ ${p.name} 판을 거꾸로 ${Math.floor(n / 40)}바퀴 넘게!`);
+  let last = -1, a, b;
+  await tween(n * BACK_LAP_MS / 40 * SPEED, t => {
+    if (ctl.cancel) return;
+    const f = t * n, k = Math.min(n - 1, Math.floor(f)), u = f - k;
+    if (k !== last) {
+      last = k; a = pawnSpot(p.id, tileAt(k)); b = pawnSpot(p.id, tileAt(k + 1));
+      p.pawn.rotation.y = Math.atan2(b.x - a.x, b.z - a.z);
+    }
+    p.pawn.position.lerpVectors(a, b, u); p.pawn.position.y = 0.2 + Math.sin(u * Math.PI) * 0.2;
+    poseWalk(p.pawn, u);
+  });
+  if (ctl.cancel) return;
+  snapPawn(p);
+}
+function snapPawn(p) {
+  p.pawn.position.copy(pawnSpot(p.id, p.pos));
+  poseWalk(p.pawn, 0);
+  if (p.pawn.userData.taco) p.pawn.userData.armR.rotation.x = -0.6;
+  if (p.pawn.userData.lemon) p.pawn.userData.armL.rotation.x = -0.6;
 }
 async function flyTo(p, to) {
   const from = p.pawn.position.clone(), end = pawnSpot(p.id, to);
@@ -1571,9 +1648,41 @@ async function animateDice(a, b) {
     });
   });
 }
+// 🌈 무지개 도우미 등장 → 세 번째 주사위를 던지고 사라짐
+async function rainbowHelperRoll(c) {
+  const helper = makePerson('#ffffff');
+  const ball = helper.userData.body.children[0];
+  ball.material = new THREE.MeshStandardMaterial({roughness: 0.3, emissive: 0x222222});
+  const home = new THREE.Vector3(3.9, 0, 4.4);
+  helper.position.copy(home); helper.rotation.y = -0.9; helper.scale.setScalar(0.001);
+  const tag = makeLabel('🌈 내가 도와줄게!!!!!!!', 'rgba(124,58,237,.9)', 3.2);
+  tag.position.set(home.x, 2.6, home.z); scene.add(tag);
+  let hue = 0;
+  const paint = dt => { hue = (hue + dt) % 1; ball.material.color.setHSL(hue, 0.9, 0.58); };
+  toast('🌈 내가 도와줄게!!!!!!!');
+  await tween(450 * SPEED, k => { helper.scale.setScalar(3 * easeOut(k) + 0.001); helper.position.y = Math.sin(k * Math.PI) * 1.2; paint(0.03); });
+  // 던지기
+  const [ux, uz] = UP[c];
+  const s = new THREE.Vector3(home.x - 0.4, 2.2, home.z), e = new THREE.Vector3(rand(-0.3, 0.3), DS / 2, 4.3 + rand(-0.2, 0.2));
+  const ry = rand(0, Math.PI * 2), r0 = new THREE.Vector3(ux + Math.PI * 6, ry - Math.PI * 3, uz + Math.PI * 4);
+  rainbowDie.visible = true;
+  await tween(1150 * SPEED, t => {
+    const k = easeOut(t);
+    rainbowDie.position.set(lerp(s.x, e.x, k), DS / 2 + (s.y - DS / 2) * Math.pow(1 - t, 2) * Math.abs(Math.cos(t * Math.PI * 2.5)), lerp(s.z, e.z, k));
+    rainbowDie.rotation.set(lerp(r0.x, ux, k), lerp(ry - Math.PI * 3, ry, k), lerp(r0.z, uz, k));
+    helper.position.y = Math.abs(Math.sin(t * Math.PI * 3)) * 0.5; paint(0.02);
+  });
+  // 손 흔들고 사라짐 (기다리지 않음)
+  (async () => {
+    await tween(700 * SPEED, k => { helper.rotation.z = Math.sin(k * Math.PI * 4) * 0.25; paint(0.03); });
+    await tween(400 * SPEED, k => { helper.scale.setScalar(3 * (1 - k) + 0.001); helper.position.y = k * 2; });
+    scene.remove(helper, tag); ball.material.dispose(); tag.material.map.dispose(); tag.material.dispose();
+  })();
+}
 let rollAgain = 0, pendingDouble = false;
-async function rollDice(p, skipWait) {
+async function rollDice(p, skipWait, helper = false) {
   pendingDouble = false;
+  rainbowDie.visible = false;
   if (!skipWait) {
     const again = rollAgain > 0;
     $('#rollBtn').textContent = again ? `🎲 한 번 더! (더블 ${rollAgain}회)` : '🎲 주사위 굴리기';
@@ -1582,10 +1691,14 @@ async function rollDice(p, skipWait) {
     else { $('#diceResult').textContent = again ? '🎉 더블! 한 번 더 굴리세요 (스페이스)' : '주사위를 굴리세요 (스페이스)'; await waitRoll(); }
   }
   const a = 1 + Math.floor(grand() * 6), b = 1 + Math.floor(grand() * 6);
-  camOverride = new THREE.Vector3(0, 0, 1.5);
-  await animateDice(a, b);
-  $('#diceResult').textContent = `🎲 ${a} + ${b} = ${a + b}${a === b ? '  더블!' : ''}`;
-  addLog(`${nm(p)} 🎲 ${a}+${b} = ${a + b}${a === b ? ' <b style="color:#fbbf24">더블!</b>' : ''}`);
+  const c = helper ? 1 + Math.floor(grand() * 6) : 0; // 🌈 무지개 주사위 (더블 판정에는 안 들어감)
+  camOverride = new THREE.Vector3(0, 0, helper ? 2.4 : 1.5);
+  if (helper) await Promise.all([animateDice(a, b), rainbowHelperRoll(c)]);
+  else await animateDice(a, b);
+  const sum = a + b + c, txt = helper ? `${a} + ${b} + 🌈${c}` : `${a} + ${b}`;
+  $('#diceResult').textContent = `🎲 ${txt} = ${sum}${a === b ? '  더블!' : ''}`;
+  addLog(`${nm(p)} 🎲 ${txt} = ${sum}${a === b ? ' <b style="color:#fbbf24">더블!</b>' : ''}`);
+  if (helper) await sleep(500);
   await sleep(380); camOverride = null;
   // 📹 유튜버: 누가 주사위를 굴릴 때마다 20% 확률로 50만원
   for (const y of players) {
@@ -1595,7 +1708,21 @@ async function rollDice(p, skipWait) {
     addLog(`📹 구독, 좋아요 ${nm(y)}튜브! +${fmt(amt)}`); toast(`📹 구독, 좋아요 ${y.name}튜브! +${fmt(amt)}`); updateUI();
     await sleep(500);
   }
-  return [a, b];
+  return [a, b, c];
+}
+// 🌈 무지개 도우미를 지금 부를지 묻기 (보유하고 있을 때만, 원할 때만)
+async function askHelper(p) {
+  if (!(p.helpers > 0)) return false;
+  let yes;
+  if (p.ai) yes = grand() < 0.5;
+  else yes = await decide(p, () => modal(`<div class="card"><div class="em">🌈</div><h3>무지개 도우미를 부를까요?</h3>
+      <div>부르면 주사위를 <b>3개</b>(기본 2개 + 🌈 무지개 1개) 굴려요.<br>남은 도우미 <b>${p.helpers}</b>번 · 더블은 기본 주사위 2개로만 정해져요</div></div>`,
+    [{label: '🌈 도와줘!', value: true, cls: 'gold'}, {label: '다음에 쓸래', value: false}], {countdown: 10, autoValue: false}),
+    false, waitTxt(p, '무지개 도우미를 부를지 고민 중'));
+  if (!yes) return false;
+  p.helpers--; updateUI();
+  addLog(`🌈 ${nm(p)} 무지개 도우미 호출! (남은 ${p.helpers}번)`);
+  return true;
 }
 
 // =====================================================================
@@ -1620,7 +1747,7 @@ async function liquidate(p, need) {
 // to: 플레이어 | 'bank'
 async function pay(p, amount, to) {
   if (amount <= 0) return true;
-  amount *= loseMul(p);
+  amount *= loseMul(p) * demonMul();
   if (p.cash < amount) await liquidate(p, amount);
   if (p.cash >= amount) {
     p.cash -= amount; floatMoney(p, -amount);
@@ -1649,8 +1776,8 @@ async function goToIsland(p) {
   if (p.pos !== 30) await flyTo(p, 30);
   p.island = 1;
   p.lemonade = (p.lemonade || 0) + 1; giveLemonadeToHand(p);
-  addLog(`🏝️ ${nm(p)} 섬에서 휴식! 🍋 레모네이드 획득 (보유 ${p.lemonade}잔) · 다음 1턴 쉬기`);
-  toast(`🏝️ ${p.name} 섬 도착! 🍋 레모네이드 GET`);
+  addLog(`🏝️ ${nm(p)} 섬에서 휴식! 🍋 레모네이드 획득 (보유 ${p.lemonade}잔) · 다음 1턴 쉬기 · 🍋 레모네이드를 마시면 돈이 들어와요!`);
+  toast(`🏝️ ${p.name} 섬 도착! 🍋 레모네이드 GET · 레모네이드를 마시면 돈이 들어와요!`);
   updateUI(); await sleep(700);
 }
 async function sendToJail(p) {
@@ -1677,9 +1804,27 @@ async function sendToJail(p) {
 // =====================================================================
 //  도착 처리
 // =====================================================================
+// 🚔 이 번호의 방에서 하는 게임은 어느 칸에 멈춰도 전부 감옥
+const ALL_JAIL_ROOM = 5;
+let allJail = false;
+// 😈 이 번호의 방(초록 문)에서 하는 게임은 라운드가 끝날 때마다 10% 확률로 악마 모드가 됨
+const DEMON_ROOM = 3, DEMON_CHANCE = 0.1, DEMON_PAY_MUL = 1.5;
+let demonRoom = false, demonMode = false;
+// 악마 모드에서는 나가는 돈이 모두 1.5배
+const demonMul = () => demonMode ? DEMON_PAY_MUL : 1;
+const demonCost = x => Math.round(x * demonMul());
+function setDemonMode(on) {
+  demonMode = on;
+  TILES.forEach((t, i) => updateTile(i));
+  let el = $('#demonFx');
+  if (!el) { el = document.createElement('div'); el.id = 'demonFx'; el.innerHTML = '<div class="dm">😈 악마 모드 · 나가는 돈 1.5배 · ✨정화! 카드가 나오면 풀려요</div>'; document.body.appendChild(el); }
+  el.style.display = on ? 'block' : 'none';
+  updateUI();
+}
 async function land(p) {
   if (gameOver || p.bankrupt) return;
   const t = TILES[p.pos]; updateUI();
+  if (allJail) { addLog(`🚔 ${nm(p)} ${t.name}에 멈췄지만… 여기도 감옥!`); await sendToJail(p); updateUI(); return; }
   switch (t.type) {
     case 'city': case 'tour': await handleProperty(p, t); break;
     case 'chance': await drawChance(p); break;
@@ -1694,6 +1839,14 @@ async function land(p) {
   updateUI();
 }
 
+// 🎫 통행료 면제권: 원할 때만 사용 (시간이 지나면 돈이 모자랄 때만 자동 사용)
+async function askFreePass(p, t, o, r) {
+  const short = p.cash < r;
+  if (p.ai) return short || r >= 300000;
+  return !!(await decide(p, () => modal(propCardHTML(t, `🎫 <b>통행료 면제권</b>을 쓸까요? (보유 ${p.freePass}장)<br>${esc(o.name)}에게 낼 통행료 <b>${fmt(r)}</b> · 보유 현금 <b>${fmt(p.cash)}</b>${short ? '<br><b style="color:#f87171">돈이 모자라요!</b>' : ''}`),
+    [{label: '🎫 면제권 쓰기', value: true, cls: 'gold'}, {label: `그냥 낼래<br><small>${fmt(r)}</small>`, value: false}],
+    {countdown: 10, autoValue: short, countdownWhat: short ? '자동으로 면제권을 써요!' : '그냥 통행료를 내요!'}), short, waitTxt(p, '통행료 면제권을 쓸지 고민 중')));
+}
 async function handleProperty(p, t) {
   if (t.owner == null) return offerBuy(p, t);
   if (t.owner === p.id) {
@@ -1701,7 +1854,7 @@ async function handleProperty(p, t) {
     addLog(`${nm(p)} 자신의 ${t.name}에 도착`); return;
   }
   const o = players[t.owner], r = rent(t);
-  if (p.freePass > 0) {
+  if (p.freePass > 0 && await askFreePass(p, t, o, r)) {
     p.freePass--; addLog(`🎫 ${nm(p)} 통행료 면제권 사용! (${t.name})`); toast(`🎫 ${p.name} 통행료 면제!`); updateUI(); await sleep(500);
   } else {
     addLog(`${nm(p)} → ${nm(o)}에게 ${t.name} 통행료 ${fmt(r)}`); toast(`💸 ${t.name} 통행료 ${fmt(r)}`);
@@ -1711,19 +1864,20 @@ async function handleProperty(p, t) {
   if (t.level < 10) await offerTakeover(p, t, o);
 }
 
-const BUY_TIME_LIMIT = 30; // 땅 구입 제한 시간(초): 지나면 자동으로 패스 → 다음 사람 턴
+const BUY_TIME_LIMIT = 10; // 땅 구입 제한 시간(초): 안 고르면 자동으로 구입
 async function offerBuy(p, t) {
   let yes;
-  if (p.cash < t.price) { addLog(`${nm(p)} 돈이 부족해 ${t.name}을(를) 살 수 없습니다`); if (isLocal(p)) toast('돈이 부족합니다'); await sleep(500); return; }
-  if (p.ai) { await sleep(450); yes = p.cash - t.price >= 600000; }
+  const price = demonCost(t.price); // 😈 악마 모드면 1.5배
+  if (p.cash < price) { addLog(`${nm(p)} 돈이 부족해 ${t.name}을(를) 살 수 없습니다`); if (isLocal(p)) toast('돈이 부족합니다'); await sleep(500); return; }
+  if (p.ai) { await sleep(450); yes = p.cash - price >= 600000; }
   else yes = await decide(p, () => modal(propCardHTML(t, `보유 현금 <b>${fmt(p.cash)}</b><br>${t.type === 'city' ? '먼저 <b>땅</b>을 사고, 이어서 [턴 넘기기]를 누를 때까지 한 단계씩 올릴 수 있어요.' : '관광지를 구입하시겠습니까?'}`),
-    [{label: `${t.type === 'city' ? '🟫 땅 구입' : '구입'}<br><small>${fmt(t.price)}</small>`, value: true, cls: 'primary'}, {label: '패스', value: false}],
-    {countdown: BUY_TIME_LIMIT, autoValue: false}),
-    false, waitTxt(p, `${t.name} 구입을 고민 중 (최대 ${BUY_TIME_LIMIT}초)`));
+    [{label: `${t.type === 'city' ? '🟫 땅 구입' : '구입'}<br><small>${fmt(price)}${demonMode ? ' 😈' : ''}</small>`, value: true, cls: 'primary'}, {label: '패스', value: false}],
+    {countdown: BUY_TIME_LIMIT, autoValue: true, countdownWhat: '자동으로 구입해요!'}),
+    true, waitTxt(p, `${t.name} 구입을 고민 중 (최대 ${BUY_TIME_LIMIT}초)`));
   if (!yes) { addLog(`${nm(p)} ${t.name} 구입 안 함`); return; }
-  p.cash -= t.price; floatMoney(p, -t.price);
+  p.cash -= price; floatMoney(p, -price);
   t.owner = p.id; t.level = 1; updateTile(t.idx, true);
-  addLog(`🟫 ${nm(p)} ${t.name} ${t.type === 'city' ? '땅' : '관광지'} 구입 (${fmt(t.price)})`);
+  addLog(`🟫 ${nm(p)} ${t.name} ${t.type === 'city' ? '땅' : '관광지'} 구입 (${fmt(price)})`);
   toast(`🟫 ${p.name}: ${t.name} 구입!`);
   if (hasMonopoly(t)) { addLog(`⭐ ${nm(p)} 같은 색 도시 독점! 통행료 1.5배`); toast(`⭐ ${p.name} 독점 달성!`); }
   updateUI(); await sleep(600);
@@ -1738,7 +1892,7 @@ async function upgradePhase(p, t) {
   // AI는 이번에 몇 단계까지 올릴지 무작위로 정함 (0단계 ~ 9단계까지 중 랜덤)
   const aiTarget = startLv + Math.floor(grand() * (9 - startLv + 1));
   while (t.level < 9 && !gameOver && !p.bankrupt) {
-    const next = t.level + 1, cost = STEP[next];
+    const next = t.level + 1, cost = demonCost(STEP[next]);
     let act;
     if (p.ai) { await sleep(380); act = next <= aiTarget && p.cash - cost >= 800000 ? 'up' : 'end'; }
     else act = await decide(p, () => waitUpgradeChoice(p, t, next, cost), 'end', waitTxt(p, `${t.name} 업그레이드 중`));
@@ -1756,7 +1910,7 @@ async function upgradePhase(p, t) {
 }
 
 async function offerTakeover(p, t, o) {
-  const cost = tileValue(t) * 2;
+  const cost = demonCost(tileValue(t) * 2);
   if (p.cash < cost || gameOver) return;
   let yes;
   if (p.ai) { await sleep(300); yes = p.cash - cost >= 1500000 && grand() < 0.5; }
@@ -1803,11 +1957,11 @@ async function busRide(p) {
 }
 
 // =====================================================================
-//  행운 카드 (18종, 확률 지정)
+//  행운 카드 (22종, 확률 지정)
 // =====================================================================
 const others = p => players.filter(q => q !== p && !q.bankrupt);
-// 확률 지정 카드 8장(책상1+복권10+랜드마크15+핵폭탄1+즉사5+귀신10+부자10+역전10 = 62%)을 뺀 나머지 10장이 38%를 나눠 가짐
-const REST = 38 / 10;
+// w는 뽑히는 비율(가중치)이라 합이 100이 아니어도 됨. 확률 지정 카드 외 나머지 10장은 각각 1.8
+const REST = 18 / 10;
 // 뒤로 가기 칸수: 3~99 또는 951~1000 (100~950은 안 나옴)
 function randBackSteps() { const k = Math.floor(grand() * 147); return k < 97 ? 3 + k : 951 + (k - 97); }
 // 핵폭탄 연출
@@ -1838,7 +1992,7 @@ const CARDS = [
     f: async p => {
       await rainFrom(() => { const m = makeTaco(rand(0.8, 1.3)); m.userData.s = m.scale.x; return m; }, 70, 3600);
       p.tacos = (p.tacos || 0) + 1; giveTacoToHand(p);
-      addLog(`🌮 ${nm(p)} 타코 획득! (보유 ${p.tacos}개)`); toast(`🌮 ${p.name} 타코 GET! (${p.tacos}개)`); updateUI();
+      addLog(`🌮 ${nm(p)} 타코 획득! (보유 ${p.tacos}개) · 🌮 타코를 먹으면 돈이 들어와요!`); toast(`🌮 ${p.name} 타코 GET! (${p.tacos}개) · 타코를 먹으면 돈이 들어와요!`); updateUI();
     }},
   {once: true, e: '🤬', t: '책상 뒤집기', d: '참다 못해 책상을 뒤집었다!! 게임판이 산산조각 납니다.', w: 1, pct: '1%', c1: '#dc2626', c2: '#7f1d1d',
     f: async p => {
@@ -1868,17 +2022,17 @@ const CARDS = [
       addLog(`🏆 ${nm(p)} ${t.name}이(가) <b style="color:#fbbf24">랜드마크</b>가 되었습니다!`); toast(`🏆 ${t.name} 랜드마크 완성!`);
       camOverride = tilePos(t.idx); await sleep(1500); camOverride = null; updateUI();
     }},
-  {e: '🏁', t: '출발지로 이동', d: '가장 가까운 길로 출발지에 가서 월급을 받습니다.', w: REST, c1: '#4ade80', c2: '#15803d', f: async p => { await goShortest(p, 0); passStart(p); }},
-  {e: '🏝️', t: '섬으로 휴가', d: '섬으로 날아가 레모네이드를 받고 1턴 쉽니다.', w: REST, c1: '#38bdf8', c2: '#1e40af', f: p => goToIsland(p)},
-  {e: '🚓', t: '경찰에 잡혔다', d: '곧장 감옥으로 갑니다. 더블이 나와야 탈출!', w: REST, c1: '#94a3b8', c2: '#334155', f: p => sendToJail(p)},
-  {e: '🚌', t: '버스 승차권', d: '버스 정류장으로 이동해 원하는 칸으로 갈 수 있습니다.', w: REST, c1: '#fde68a', c2: '#ca8a04', f: async p => { await goShortest(p, 20); await land(p); }},
-  {e: '↩️', t: '길을 잃었다', d: '3칸 뒤로 이동합니다.', w: REST, c1: '#fda4af', c2: '#be123c', f: async p => { await moveBack(p, 3); await land(p); }},
-  {e: '🎂', t: '생일 축하해!', d: '모든 플레이어에게 100,000원씩 받습니다.', w: REST, c1: '#f9a8d4', c2: '#db2777',
+  {e: '🏁', t: '태로 마을이야!', d: '가장 가까운 길로 출발지에 가서 월급을 받습니다.', w: REST, c1: '#4ade80', c2: '#15803d', f: async p => { await goShortest(p, 0); passStart(p); }},
+  {e: '🏝️', t: '휴식시간', d: '섬으로 날아가 레모네이드를 받고 1턴 쉽니다.', w: REST, c1: '#38bdf8', c2: '#1e40af', f: p => goToIsland(p)},
+  {bad: true, e: '🚓', t: '잡았다 요놈', d: '곧장 감옥으로 갑니다. 더블이 나와야 탈출!', w: REST, c1: '#94a3b8', c2: '#334155', f: p => sendToJail(p)},
+  {e: '🚌', t: '원하는 칸으로 갈수있는 특혜를 주지', d: '버스 정류장으로 이동해 원하는 칸으로 갈 수 있습니다.', w: REST, c1: '#fde68a', c2: '#ca8a04', f: async p => { await goShortest(p, 20); await land(p); }},
+  {bad: true, e: '↩️', t: '여기가 어디에요?', d: '3칸 뒤로 이동합니다.', w: REST, c1: '#fda4af', c2: '#be123c', f: async p => { await moveBack(p, 3); await land(p); }},
+  {e: '🎂', t: '10만원줘', d: '모든 플레이어에게 100,000원씩 받습니다.', w: REST, c1: '#f9a8d4', c2: '#db2777',
     f: async p => {
       for (const q of others(p)) { if (gameOver) break; await pay(q, 100000, p); if (dirtMul(p) > 1 && !p.bankrupt) gain(p, 100000, '🥄 흙수저 보너스'); }
     }},
-  {e: '🚨', t: '과속 벌금', d: '300,000원을 냅니다.', w: REST, c1: '#fca5a5', c2: '#b91c1c', f: p => pay(p, 300000, 'bank')},
-  {e: '🎫', t: '통행료 면제권', d: '다음 통행료를 한 번 면제받습니다. (보관)', w: REST, c1: '#a7f3d0', c2: '#0f766e', f: p => { p.freePass++; updateUI(); }},
+  {bad: true, e: '🚨', t: '30만원이여 증발해라', d: '300,000원을 냅니다.', w: REST, c1: '#fca5a5', c2: '#b91c1c', f: p => pay(p, 300000, 'bank')},
+  {e: '🎫', t: '통행료 면제권', d: '통행료를 낼 때 원하면 한 번 면제받습니다. (보관)', w: REST, c1: '#a7f3d0', c2: '#0f766e', f: p => { p.freePass++; updateUI(); }},
   {once: true, e: '☢️', t: '핵폭탄', d: '게임판에 핵폭탄이 떨어집니다! 모든 플레이어의 땅과 건물이 날아갑니다.', w: 1, pct: '1%', c1: '#bef264', c2: '#3f6212',
     f: async p => {
       addLog(`☢️ ${nm(p)} <b style="color:#a3e635">핵폭탄 투하!</b> 모든 땅과 건물이 사라집니다`);
@@ -1888,13 +2042,19 @@ const CARDS = [
     }},
   {e: '☠️', t: '즉사', d: '운이 다했다… 그 자리에서 즉시 파산합니다!', w: 5, pct: '5%', c1: '#9ca3af', c2: '#111827',
     f: async p => { addLog(`☠️ ${nm(p)} <b style="color:#f87171">즉사 카드!</b>`); toast(`☠️ ${p.name} 즉사!`); await sleep(600); await bankrupt(p); }},
-  {e: '⏪', t: '뒤로 가기', d: '3~1000칸 중 무작위로 뒤로 갑니다! (100~950칸은 나오지 않아요)', w: REST, c1: '#c4b5fd', c2: '#5b21b6',
+  {bad: true, e: '⏪', t: '급할수록 돌아가야되', d: '3~1000칸 중 무작위로 뒤로 갑니다!', w: REST, c1: '#c4b5fd', c2: '#5b21b6',
     f: async p => {
       const n = randBackSteps();
-      addLog(`⏪ ${nm(p)} <b>${n}칸</b> 뒤로!`); toast(`⏪ ${p.name} ${n}칸 뒤로!`); await sleep(500);
-      await moveBackMany(p, n); await land(p);
+      addLog(`⏪ ${nm(p)} <b>${n}칸</b> 뒤로! (뒤로 가는 동안 게임은 계속돼요)`); toast(`⏪ ${p.name} ${n}칸 뒤로!`); await sleep(500);
+      // 뒤로 가는 건 따로 진행되고, 다음 차례가 왔을 때 도착했으면 그 칸 효과를 받음
+      const bk = {done: false, cancel: false}; p.backing = bk;
+      moveBackMany(p, n, bk).then(() => {
+        bk.done = true;
+        if (p.backing === bk && !bk.cancel && !gameOver) toast(`⏪ ${p.name} ${TILES[p.pos].name} 도착! 다음 차례에 칸 효과`);
+      });
+      updateUI();
     }},
-  {e: '👻', t: '귀신 ❤️ you', d: '귀신이 반해서 따라붙었다! 3턴 동안 나온 주사위에서 1~100칸이 빠집니다. (모자라면 뒤로!)', w: 10, pct: '10%', c1: '#e9d5ff', c2: '#6d28d9',
+  {bad: true, e: '👻', t: '앞으로 가라고?거절!', d: '귀신이 반해서 따라붙었다! 3턴 동안 나온 주사위에서 1~100칸이 빠집니다. (모자라면 뒤로!)', w: 10, pct: '10%', c1: '#e9d5ff', c2: '#6d28d9',
     f: async p => { p.ghost = 3; addLog(`👻 ${nm(p)} 귀신이 따라붙었다! (3턴)`); toast(`👻 ${p.name}에게 귀신이 ❤️`); updateUI(); await sleep(600); }},
   {e: '🤑', t: '나는 부자가 될 거야', d: '원하는 사람에게서 100,000원을 빼앗습니다!', w: 10, pct: '10%', c1: '#86efac', c2: '#15803d',
     f: async p => {
@@ -1912,8 +2072,20 @@ const CARDS = [
       await pay(q, 100000, p);
       if (dirtMul(p) > 1 && !p.bankrupt) gain(p, 100000, '🥄 흙수저 보너스');
     }},
+  // 광대여도 뽑은 사람만 (모두가 멈추는 카드라서)
+  {once: true, e: '⏸', t: '타임스톱', d: '시간이 멈췄다! 모두가 멈춘 사이 나만 주사위를 2번 더 굴립니다.', w: 35, pct: '35%', c1: '#7dd3fc', c2: '#1e3a8a',
+    f: async p => {
+      p.timeStop = (p.timeStop || 0) + 2;
+      addLog(`⏸ ${nm(p)} <b style="color:#7dd3fc">타임스톱!</b> 이번 턴이 끝나면 혼자 2번 더 굴립니다`);
+      toast(`⏸ 타임스톱! ${p.name}만 2번 더!`); updateUI(); await sleep(600);
+    }},
+  {e: '🌈', t: '내가 도와줄게!!!!!!!', d: '무지개 도우미가 친구가 됐다! 원할 때 불러서 주사위를 3개(기본 2개 + 🌈 무지개 1개) 굴릴 수 있어요. (보관)', w: 20, pct: '20%', c1: '#f9a8d4', c2: '#818cf8',
+    f: async p => {
+      p.helpers = (p.helpers || 0) + 1;
+      addLog(`🌈 ${nm(p)} 무지개 도우미 획득! (보유 ${p.helpers}번)`); toast(`🌈 ${p.name} 무지개 도우미 GET!`); updateUI(); await sleep(600);
+    }},
   // 광대여도 한 번만 (모두에게 적용하면 여러 번 뒤바뀌어 의미가 없음)
-  {once: true, e: '🔄', t: '대역전', d: '현금 1등과 꼴등의 돈이 서로 뒤바뀝니다!', w: 10, pct: '10%', c1: '#fcd34d', c2: '#7c3aed',
+  {once: true, e: '🔄', t: '나도 1등할거야!', d: '현금 1등과 꼴등의 돈이 서로 뒤바뀝니다!', w: 10, pct: '10%', c1: '#fcd34d', c2: '#7c3aed',
     f: async () => {
       const alive = players.filter(q => !q.bankrupt);
       if (alive.length < 2) return;
@@ -1923,18 +2095,58 @@ const CARDS = [
       const a = top.cash, b = bot.cash;
       top.cash = b; bot.cash = a;
       floatMoney(top, b - a); floatMoney(bot, a - b);
-      addLog(`🔄 <b>대역전!</b> 1등 ${nm(top)}(${fmt(a)}) ↔ 꼴등 ${nm(bot)}(${fmt(b)}) 돈이 뒤바뀌었다!`);
+      addLog(`🔄 <b>나도 1등할거야!</b> 1등 ${nm(top)}(${fmt(a)}) ↔ 꼴등 ${nm(bot)}(${fmt(b)}) 돈이 뒤바뀌었다!`);
       toast(`🔄 ${top.name} ↔ ${bot.name} 돈 체인지!`);
       updateUI(); await sleep(1200);
     }},
+  // 광대여도 한 번만 (이미 모두에게 적용되는 카드)
+  {bad: true, once: true, e: '🌀', t: '도르마무!', d: '모든 플레이어가 출발지(처음 칸)로 돌아갑니다! 월급은 받지 못해요.', w: 20, pct: '20%', c1: '#fdba74', c2: '#7e22ce',
+    f: async () => {
+      const alive = players.filter(q => !q.bankrupt);
+      addLog(`🌀 <b>도르마무!</b> 모두 출발지로 돌아갑니다 (월급 없음)`); toast('🌀 도르마무! 모두 처음 칸으로!'); await sleep(600);
+      for (const q of alive) {
+        // 뒤로 가는 중이던 사람도 멈추고 출발지로, 감옥·섬에 있던 사람도 풀려남
+        if (q.backing) { q.backing.cancel = true; q.backing = null; }
+        q.jail = 0; q.island = 0;
+      }
+      await Promise.all(alive.filter(q => q.pos !== 0).map(q => flyTo(q, 0)));
+      alive.forEach(q => { q.pos = 0; snapPawn(q); });
+      updateUI(); await sleep(600);
+    }},
+  // 광대여도 한 번만 (이미 모두에게 적용되는 카드)
+  {once: true, e: '💰', t: '모두에게 1억 주기', d: '모든 플레이어가 100,000,000원(1억)씩 받습니다!', w: 0.5, pct: '0.5%', c1: '#fde047', c2: '#b45309',
+    f: async () => {
+      const alive = players.filter(q => !q.bankrupt);
+      alive.forEach(q => { q.cash += 100000000; floatMoney(q, 100000000); });
+      addLog(`💰 <b>모두에게 1억 주기!</b> 모든 플레이어가 ${fmt(100000000)}씩 받았다!`); toast('💰 모두에게 1억!!');
+      updateUI(); await sleep(1200);
+    }},
 ];
+// ✨ 정화!: 악마 모드에서만 나오는 카드 (40%)
+const PURIFY_CARD = {once: true, e: '✨', t: '정화!', d: '악마 모드가 풀리고 원래 모드로 돌아갑니다!', pct: '40%', c1: '#fefce8', c2: '#38bdf8',
+  f: async () => {
+    if (!demonMode) return;
+    setDemonMode(false);
+    addLog('✨ <b>정화!</b> 악마 모드가 풀렸다! 원래 모드로 돌아갑니다'); toast('✨ 정화! 원래 모드로 돌아왔어요');
+    await sleep(1200);
+  }};
+// 😈 악마 모드 카드 더미: 안 좋은 카드(게임을 끝내는 즉사·핵폭탄·책상 뒤집기 제외)가 합쳐서 60%, ✨정화! 40%
+const DEMON_BAD_TOTAL = 60, PURIFY_W = 40;
 function pickCard() {
+  if (demonMode) {
+    const bad = CARDS.filter(c => c.bad), each = DEMON_BAD_TOTAL / bad.length;
+    let r = grand() * (DEMON_BAD_TOTAL + PURIFY_W);
+    if (r >= DEMON_BAD_TOTAL) return PURIFY_CARD;
+    const c = bad[Math.min(bad.length - 1, Math.floor(r / each))];
+    return {...c, pct: `😈 ${+each.toFixed(1)}%`};
+  }
   const total = CARDS.reduce((s, c) => s + c.w, 0);
   let r = grand() * total;
   for (const c of CARDS) { if ((r -= c.w) < 0) return c; }
   return CARDS[CARDS.length - 1];
 }
 // 큰 화면: '?' 카드가 흔들리다가 클릭하면 뒤집혀서 내용 공개 (컴퓨터는 1.5초 뒤 자동으로 뒤집음)
+const CARD_AUTO_SEC = 10; // 카드 자동 뒤집기 / 자동 확인까지 걸리는 시간(초)
 function showChanceCard(c, p) {
   const auto = !isLocal(p); // 컴퓨터·다른 기기의 플레이어 카드는 자동으로 뒤집힘
   const html = `<div class="flip wig" id="flipCard">
@@ -1948,16 +2160,38 @@ function showChanceCard(c, p) {
   const done = modal(html, auto ? [] : [{label: '확인', value: 1, cls: 'primary'}], auto ? {auto: 1500 + 700 + 2300 * SPEED} : {});
   const card = $('#flipCard'), hint = $('#flipHint'), bb = $('#modalBtns');
   if (!auto) bb.style.visibility = 'hidden';
-  let opened = false;
+  let opened = false, finished = false, flipT = null, okIv = null;
   const open = () => {
-    if (opened) return; opened = true;
+    if (opened) return; opened = true; clearTimeout(flipT);
     card.classList.remove('wig'); card.classList.add('open');
     hint.style.visibility = 'hidden';
     setTimeout(() => { bb.style.visibility = ''; }, 700);
+    if (!auto) { // 뒤집은 뒤 10초 동안 [확인]을 안 누르면 자동으로 눌림
+      const okBtn = bb.querySelector('button'), end = Date.now() + CARD_AUTO_SEC * 1000;
+      const tick = () => {
+        if (finished || !okBtn) return clearInterval(okIv);
+        const left = Math.ceil((end - Date.now()) / 1000);
+        if (left <= 0) { clearInterval(okIv); okBtn.click(); return; }
+        okBtn.innerHTML = `확인 <small>(${left})</small>`;
+      };
+      tick(); okIv = setInterval(tick, 250);
+    }
   };
   if (auto) setTimeout(open, 1500);
-  else card.onclick = open;
-  return done.then(v => { bb.style.visibility = ''; return v; });
+  else {
+    card.onclick = open;
+    // 10초 동안 카드를 안 뒤집으면 자동으로 뒤집힘
+    const end = Date.now() + CARD_AUTO_SEC * 1000;
+    const hintTick = () => {
+      if (opened || finished) return;
+      const left = Math.ceil((end - Date.now()) / 1000);
+      if (left <= 0) return open();
+      hint.textContent = `👆 카드를 클릭해서 뒤집으세요! (${left}초 뒤 자동으로 뒤집혀요)`;
+      flipT = setTimeout(hintTick, 250);
+    };
+    hintTick();
+  }
+  return done.then(v => { finished = true; clearTimeout(flipT); clearInterval(okIv); bb.style.visibility = ''; return v; });
 }
 async function drawChance(p) {
   const c = pickCard();
@@ -1988,19 +2222,602 @@ function setActive(p) {
   $('#turnName').innerHTML = p ? `<span style="color:${p.color}">●</span> ${esc(p.name)}의 차례` : '-';
   updateUI();
 }
-async function takeTurn(p) {
+// =====================================================================
+//  🚔 탈옥 미션 (감옥 턴마다 50% 확률로 5개 중 하나가 등장)
+//  미션이 시작되면 게임판을 떠나 '미션 공간'(따로 만든 3D 장소)으로 이동 → 끝나면 게임판으로 돌아옴
+// =====================================================================
+const JAIL_MISSION_CHANCE = 0.5;
+const GIRAFFE = '내가 그린 긴 기린 그림이야!';
+const BALLOON_TOTAL = 25, BALLOON_NEED = 20; // 풍선 25개 중 20개 이상 터뜨리면 성공
+const MISSIONS = [
+  {e: '✍️', n: '기린 그림 받아쓰기', d: `미술실로 이동! 5초 안에 <b>"${GIRAFFE}"</b>를 똑같이 쓰면 탈옥!`, f: missionType},
+  {e: '🥄', n: '숟가락 땅굴 파기', d: '감방 벽 앞에서 1인칭 시점으로 바뀌어요! 10초 안에 숟가락으로 <b>40번</b> 클릭하면 탈옥!', f: missionSpoon},
+  {e: '🎈', n: '풍선 터뜨리기', d: `하늘에서 떨어지는 풍선 ${BALLOON_TOTAL}개를 아래 버튼 4개로 터뜨리세요! (${BALLOON_NEED}개 이상이면 탈옥)<br><small>키보드: D F J K 또는 1 2 3 4</small>`, f: missionBalloon},
+  {e: '🚪', n: '탈옥 문 고르기', d: '복도를 걸어가서 문 앞에서 <b>E 키</b>로 열어요. 4개 중 하나만 바깥으로 이어져요!<br><small>WASD 이동 · E 열기</small>', f: missionDoor},
+  {e: '🤸', n: '지옥의 파쿠르', d: '용암 위 발판을 건너요! 앞으로 점프 <b>4번</b> + 🌪️ 회오리 점프 <b>3번</b>. 떨어지면 실패!<br><small>WASD 이동 · 스페이스 점프 · 🌪️ 구간은 앞을 막은 1칸 벽을 옆으로 돌면서 점프</small>', f: missionParkour},
+];
+async function jailMission(p, m) {
+  if (p.ai) { // 컴퓨터는 50% 확률로 성공
+    $('#diceResult').textContent = `🚔 ${p.name} 탈옥 미션 ${m.e} ${m.n} 도전 중…`;
+    toast(`🚔 ${p.name} 탈옥 미션: ${m.e} ${m.n}`); await sleep(1600);
+    return grand() < 0.5;
+  }
+  return !!(await decide(p, async () => {
+    await modal(`<div class="card" style="background:linear-gradient(160deg,#cbd5e1,#64748b);color:#0f172a"><div class="em">🚔</div>
+      <h3>미션 클리어하기 (탈옥 가능)</h3><div style="font-size:44px;line-height:1.2">${m.e}</div><b style="font-size:18px">${m.n}</b><div style="margin-top:6px">${m.d}</div></div>`,
+      [{label: '▶ 미션 시작!', value: 1, cls: 'gold'}], {countdown: 10, autoValue: 1, countdownWhat: '자동으로 시작해요!'});
+    // 미션 공간으로 이동 → 미션 → 게임판으로 복귀
+    await fadeTo(1);
+    enterMissionSpace();
+    const run = m.f(p); // 장소는 여기서 바로 만들어짐
+    await fadeTo(0);
+    const ok = await run;
+    await fadeTo(1);
+    leaveMissionSpace();
+    await fadeTo(0);
+    return ok;
+  }, false, waitTxt(p, `탈옥 미션 ${m.e} ${m.n} 도전 중`)));
+}
+
+// ---- 미션 공간 (게임판과 다른 3D 장면)
+const mScene = new THREE.Scene();
+const mCam = new THREE.PerspectiveCamera(55, 1, 0.05, 400);
+mScene.add(mCam); // 카메라에 붙인 물건(숟가락)도 보이도록
+function mResize() { mCam.aspect = innerWidth / innerHeight; mCam.fov = innerWidth < innerHeight ? 72 : 55; mCam.updateProjectionMatrix(); }
+addEventListener('resize', mResize); mResize();
+const mHemi = new THREE.HemisphereLight(0xffffff, 0x334155, 0.85);
+const mSun = new THREE.DirectionalLight(0xffffff, 0.8);
+mSun.castShadow = true; mSun.shadow.mapSize.set(1024, 1024);
+Object.assign(mSun.shadow.camera, {left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 80});
+mScene.add(mHemi, mSun, mSun.target);
+let mOn = false, mTick = null, mRoot = null, mLastT = 0, mKeyDown = null;
+const mkeys = new Set();
+addEventListener('keydown', e => {
+  if (!mOn || (e.target && e.target.tagName === 'INPUT')) return;
+  if (MOVE_KEYS.includes(e.code) || e.code === 'Space') e.preventDefault();
+  mkeys.add(e.code);
+  if (!e.repeat && mKeyDown) mKeyDown(e.code);
+});
+addEventListener('keyup', e => mkeys.delete(e.code));
+$('#jumpBtn').addEventListener('pointerdown', e => { if (mOn && mKeyDown) { e.preventDefault(); mKeyDown('Space'); } });
+function enterMissionSpace() {
+  if (mRoot) mScene.remove(mRoot);
+  mRoot = new THREE.Group(); mScene.add(mRoot);
+  mScene.background = new THREE.Color(0x0f172a); mScene.fog = null;
+  mHemi.intensity = 0.85; mSun.intensity = 0.8; mSun.position.set(6, 16, 8); mSun.target.position.set(0, 0, 0);
+  mkeys.clear(); mKeyDown = null; mTick = null; mLastT = 0;
+  mOn = true; document.body.classList.add('inMission');
+}
+function leaveMissionSpace() {
+  mOn = false; mTick = null; mKeyDown = null; mkeys.clear(); document.body.classList.remove('inMission');
+  [...mCam.children].forEach(c => mCam.remove(c));
+  if (mRoot) { mScene.remove(mRoot); mRoot = null; }
+  $('#touchCtl').classList.remove('on'); joyReset();
+}
+function mFrame(now) { const dt = Math.min(0.05, (now - (mLastT || now)) / 1000); mLastT = now; if (mTick) mTick(dt, now); }
+// 게임판 ↔ 미션 공간 이동할 때 화면이 까맣게 됐다가 밝아짐
+function fadeTo(v) {
+  let el = $('#mFade');
+  if (!el) { el = document.createElement('div'); el.id = 'mFade'; document.body.appendChild(el); void el.offsetWidth; }
+  el.style.opacity = v; el.style.pointerEvents = v ? 'auto' : 'none';
+  return new Promise(r => setTimeout(r, 430));
+}
+// WASD / 화살표 / 조이스틱 → 이동 방향 (앞 = -z)
+function mInput() {
+  let ix = 0, iz = 0;
+  if (mkeys.has('KeyW') || mkeys.has('ArrowUp')) iz -= 1;
+  if (mkeys.has('KeyS') || mkeys.has('ArrowDown')) iz += 1;
+  if (mkeys.has('KeyA') || mkeys.has('ArrowLeft')) ix -= 1;
+  if (mkeys.has('KeyD') || mkeys.has('ArrowRight')) ix += 1;
+  ix += joy.x; iz -= joy.y;
+  const l = Math.hypot(ix, iz); if (l > 1) { ix /= l; iz /= l; }
+  return {ix, iz};
+}
+function mTouch(on) { $('#touchCtl').classList.toggle('on', !!(on && isTouch)); if (!on) joyReset(); }
+// 미션 공간에 나올 내 캐릭터 (게임 말과 똑같은 모양·꾸미기)
+function mPawn(p, scale = 2) {
+  const pw = makePerson(p.color, p.shape); dressPawn(pw, p.hat);
+  pw.scale.setScalar(scale); mRoot.add(pw); return pw;
+}
+function mBox(w, h, d, color, x, y, z, opts) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color, opts));
+  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; mRoot.add(m); return m;
+}
+function mPlane(w, h, material, x, y, z, rx = 0, ry = 0) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), material);
+  m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.receiveShadow = true; mRoot.add(m); return m;
+}
+function canvasMat(w, h, draw, basic = false) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const opt = {map: canvasTex(c)};
+  return basic ? new THREE.MeshBasicMaterial(opt) : new THREE.MeshStandardMaterial(Object.assign(opt, {roughness: 0.9}));
+}
+// 벽돌 무늬
+const brickMat = (base, line) => canvasMat(256, 256, (g, w, h) => {
+  g.fillStyle = base; g.fillRect(0, 0, w, h); g.strokeStyle = line; g.lineWidth = 4;
+  for (let r = 0; r < 8; r++) {
+    const y = r * 32; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+    for (let x = (r % 2) * 32; x < w; x += 64) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 32); g.stroke(); }
+  }
+});
+function missionBox(html, clear = false) {
+  let el = $('#mission');
+  if (!el) { el = document.createElement('div'); el.id = 'mission'; document.body.appendChild(el); }
+  el.className = clear ? 'clear' : ''; el.innerHTML = html; el.style.display = 'flex';
+  return el;
+}
+function missionClose() { const el = $('#mission'); if (el) { el.style.display = 'none'; el.innerHTML = ''; el.onpointerdown = null; } }
+// 결과를 잠깐 보여 주고 닫음 (뒤에는 3D 미션 공간이 그대로 보임)
+function missionEnd(ok, res, msg = '') {
+  mKeyDown = null; mTouch(false);
+  missionBox(`<div class="modal panel mbox"><div class="mres">${ok ? '🎉' : '💥'}</div><h3>${ok ? '미션 성공! 탈옥!' : '미션 실패…'}</h3><div>${msg}</div></div>`);
+  $('#mission').style.background = 'rgba(2,6,23,.35)';
+  setTimeout(() => { missionClose(); $('#mission').style.background = ''; res(ok); }, 1600);
+}
+// 공통 타이머: 남은 초를 표시하고 0이 되면 onEnd
+function missionTimer(sec, show, onEnd) {
+  const end = Date.now() + sec * 1000;
+  const iv = setInterval(() => {
+    const left = (end - Date.now()) / 1000;
+    if (left <= 0) { clearInterval(iv); onEnd(); return; }
+    show(left);
+  }, 50);
+  show(sec);
+  return () => clearInterval(iv);
+}
+
+// ---------------------------------------------------------------------
+// 미션 1: 미술실 — 긴 기린 그림 앞에서 5초 안에 문장 똑같이 쓰기 (띄어쓰기는 신경 쓰지 않음)
+// ---------------------------------------------------------------------
+function drawGiraffe(g, w, h) {
+  const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#bae6fd'); sky.addColorStop(1, '#fef9c3');
+  g.fillStyle = sky; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#86efac'; g.fillRect(0, h * 0.86, w, h * 0.14);
+  const Y = '#fbbf24', B = '#92400e';
+  g.fillStyle = Y; g.lineWidth = 6; g.strokeStyle = '#78350f';
+  [[200, 640], [240, 650], [330, 650], [370, 640]].forEach(([x, y]) => { g.fillRect(x - 12, 520, 24, y - 520); g.strokeRect(x - 12, 520, 24, y - 520); });
+  g.beginPath(); g.ellipse(290, 500, 120, 62, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+  // 아주 긴 목
+  g.beginPath(); g.moveTo(350, 470); g.lineTo(395, 130); g.lineTo(440, 135); g.lineTo(405, 480); g.closePath(); g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(440, 115, 62, 36, -0.25, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.fillStyle = B; [[425, 72], [450, 66]].forEach(([x, y]) => { g.fillRect(x - 4, y - 26, 8, 26); g.beginPath(); g.arc(x, y - 28, 9, 0, Math.PI * 2); g.fill(); });
+  g.fillStyle = '#111'; g.beginPath(); g.arc(452, 105, 7, 0, Math.PI * 2); g.fill();
+  g.fillStyle = B;
+  [[250, 490, 20], [310, 470, 16], [340, 520, 14], [220, 520, 13], [280, 535, 12], [385, 400, 11], [400, 300, 12], [412, 200, 10], [375, 455, 10]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); });
+  g.strokeStyle = '#78350f'; g.lineWidth = 6; g.beginPath(); g.moveTo(172, 490); g.quadraticCurveTo(140, 520, 150, 570); g.stroke();
+  g.fillStyle = '#7c2d12'; g.font = 'bold 44px sans-serif'; g.textAlign = 'center'; g.fillText('긴 기린 🦒', w / 2, 60);
+}
+function missionType(p) {
+  return new Promise(res => {
+    mScene.background = new THREE.Color(0x334155);
+    mPlane(30, 30, mat('#b45309', {roughness: 0.9}), 0, 0, 0, -Math.PI / 2);
+    mPlane(30, 14, mat('#e2e8f0', {roughness: 0.95}), 0, 7, -6);
+    // 액자 + 기린 그림
+    mBox(4.6, 5.6, 0.2, '#78350f', 0, 3.6, -5.85);
+    mPlane(4.1, 5.1, canvasMat(512, 640, drawGiraffe, true), 0, 3.6, -5.73);
+    // 이젤 다리
+    [[-1.6, 0.25], [1.6, -0.25]].forEach(([x, rz]) => { const leg = mBox(0.14, 4, 0.14, '#92400e', x, 2, -5.4); leg.rotation.z = rz; });
+    const pw = mPawn(p); pw.position.set(-1.6, 0, 0.8); pw.rotation.y = 0.5;
+    const bub = makeLabel('…', 'rgba(15,23,42,.9)', 3.6); bub.position.set(-1.6, 2.4, 0.8); mRoot.add(bub);
+    missionBox(`<div class="mhud">✍️ 5초 안에 똑같이 쓰세요!<div style="font-size:21px;margin:4px 0"><b>${GIRAFFE}</b></div><div class="mt" id="mT"></div></div>
+      <div class="mbottom"><input id="mIn" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="여기에 쓰세요 (Enter)"></div>`, true);
+    mTick = (dt, now) => {
+      mCam.position.set(3.6 + Math.sin(now / 1400) * 0.4, 3.2, 7.5); mCam.lookAt(-0.3, 2.6, -2);
+      pw.position.y = Math.abs(Math.sin(now / 260)) * 0.12;
+    };
+    const inp = $('#mIn'), norm = s => s.replace(/\s+/g, '');
+    let done = false;
+    const finish = ok => { if (done) return; done = true; stop(); inp.blur(); missionEnd(ok, res, ok ? '기린 그림 인정! 🦒' : `시간 초과! 정답: ${GIRAFFE}`); };
+    const check = () => { bub.userData.set(inp.value.trim() || '…'); if (!done && norm(inp.value) === norm(GIRAFFE)) finish(true); };
+    inp.addEventListener('input', check); inp.addEventListener('compositionend', check);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+    const stop = missionTimer(5, left => { $('#mT').textContent = `⏱ ${left.toFixed(1)}초`; }, () => { check(); finish(false); });
+    setTimeout(() => inp.focus(), 30);
+  });
+}
+
+// ---------------------------------------------------------------------
+// 미션 2: 감방 — 1인칭 시점으로 숟가락 40번 → 성공하면 3인칭으로 바뀌며 땅굴로 탈출
+// ---------------------------------------------------------------------
+function makeSpoon() {
+  const s = new THREE.Group(), steel = mat('#cbd5e1', {metalness: 0.85, roughness: 0.25});
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.035, 0.8, 12), steel); handle.rotation.x = Math.PI / 2; handle.position.z = 0.2;
+  const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), steel); bowl.scale.set(1, 0.35, 1.5); bowl.position.z = -0.28;
+  s.add(handle, bowl); return s;
+}
+function missionSpoon(p) {
+  const NEED = 40;
+  return new Promise(res => {
+    mScene.background = new THREE.Color(0x0b0f19);
+    mHemi.intensity = 0.35; mSun.intensity = 0.2;
+    const stone = brickMat('#57534e', '#3f3a36');
+    mPlane(8, 8, mat('#292524', {roughness: 1}), 0, 0, -1, -Math.PI / 2);
+    const wall = mPlane(8, 5, stone, 0, 2.5, -2.4);
+    mPlane(6, 5, stone, -2.2, 2.5, -0.5, 0, Math.PI / 2); mPlane(6, 5, stone, 2.2, 2.5, -0.5, 0, -Math.PI / 2);
+    const lamp = new THREE.PointLight(0xffcc88, 1.6, 12); lamp.position.set(0.6, 2.6, 0.4); mRoot.add(lamp);
+    // 파인 구멍 (클릭할수록 커짐)
+    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.75, 40), new THREE.MeshBasicMaterial({color: 0x000000}));
+    const rim = new THREE.Mesh(new THREE.RingGeometry(0.75, 0.95, 40), mat('#5d4037', {roughness: 1}));
+    hole.position.set(0, 0.95, -2.38); rim.position.set(0, 0.95, -2.385); hole.scale.setScalar(0.001); rim.scale.setScalar(0.001);
+    mRoot.add(hole, rim);
+    // 1인칭: 카메라를 내 눈높이에 두고 숟가락을 손에 듦
+    const spoon = makeSpoon(); const HOLD = new THREE.Vector3(0.38, -0.32, -0.75);
+    spoon.position.copy(HOLD); spoon.rotation.set(0.35, 0.25, 0); mCam.add(spoon);
+    mCam.position.set(0, 1.25, 0.3); mCam.lookAt(0, 1.0, -2.4);
+    const crumbs = [];
+    let n = 0, done = false, dig = 0, view = 'fp';
+    mTick = dt => {
+      if (dig > 0) { dig = Math.max(0, dig - dt * 7); const k = Math.sin(dig * Math.PI); spoon.position.set(HOLD.x - 0.3 * k, HOLD.y + 0.12 * k, HOLD.z - 0.45 * k); spoon.rotation.x = 0.35 - 0.6 * k; }
+      for (let i = crumbs.length - 1; i >= 0; i--) {
+        const c = crumbs[i]; c.userData.v.y -= 9 * dt; c.position.addScaledVector(c.userData.v, dt); c.userData.t -= dt;
+        if (c.userData.t <= 0 || c.position.y < 0) { mRoot.remove(c); crumbs.splice(i, 1); }
+      }
+      lamp.intensity = 1.5 + Math.sin(performance.now() / 90) * 0.08;
+    };
+    const el = missionBox(`<div class="spoonUI"><div class="mhud">🥄 1인칭! 숟가락으로 벽을 파서 탈옥하세요<br><span class="mt" id="mCnt">0 / ${NEED}</span> · <span id="mT"></span>
+      <div class="mbar"><i id="mBar"></i></div><small>👆 화면 아무 곳이나 빠르게 클릭!</small></div></div>`, true);
+    const finish = async ok => {
+      if (done) return; done = true; stop(); el.onpointerdown = null;
+      if (!ok) return missionEnd(false, res, `${n}번밖에 못 팠어요 (${NEED}번 필요)`);
+      // 3인칭으로 바뀌며 내 캐릭터가 땅굴로 들어감
+      view = 'tp'; mCam.remove(spoon);
+      missionBox(`<div class="mhud">🎥 3인칭으로 전환! 땅굴로 탈출!</div>`, true);
+      const pw = mPawn(p, 1.6); pw.position.set(0, 0, 0.3); pw.rotation.y = Math.PI;
+      const hand = makeSpoon(); hand.scale.setScalar(0.5); hand.position.set(0.18, 0.32, 0.05); pw.add(hand);
+      const from = mCam.position.clone(), to = new THREE.Vector3(1.6, 2.4, 2.8);
+      await tween(900, k => { const e = easeOut(k); mCam.position.lerpVectors(from, to, e); mCam.lookAt(0, lerp(1.0, 0.6, e), lerp(-2.4, -0.8, e)); });
+      await tween(1000, k => { pw.position.z = lerp(0.3, -2.3, k); pw.position.y = Math.abs(Math.sin(k * 10)) * 0.08; poseWalk(pw, (k * 3) % 1); pw.scale.setScalar(1.6 * (1 - k * 0.7)); });
+      pw.visible = false;
+      missionEnd(true, res, '땅굴 완성! 3인칭으로 돌아와 탈출했어요');
+    };
+    el.onpointerdown = e => {
+      if (done) return; e.preventDefault();
+      n++; dig = 1;
+      $('#mCnt').textContent = `${n} / ${NEED}`;
+      $('#mBar').style.width = `${Math.min(100, n / NEED * 100)}%`;
+      const s = Math.min(1, n / NEED); hole.scale.setScalar(Math.max(0.001, s)); rim.scale.setScalar(Math.max(0.001, s));
+      for (let i = 0; i < 4; i++) { // 흙 부스러기
+        const c = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.06), mat('#6d4c41'));
+        c.position.set(rand(-0.3, 0.3) * s, 0.95 + rand(-0.2, 0.2) * s, -2.3);
+        c.userData = {v: new THREE.Vector3(rand(-1, 1), rand(1, 3), rand(1, 2.5)), t: 0.8};
+        mRoot.add(c); crumbs.push(c);
+      }
+      if (n >= NEED) finish(true);
+    };
+    const stop = missionTimer(10, left => { const t = $('#mT'); if (t && view === 'fp') t.textContent = `⏱ ${left.toFixed(1)}초`; }, () => finish(false));
+  });
+}
+
+// ---------------------------------------------------------------------
+// 미션 3: 하늘 무대 — 4칸에 무작위로 떨어지는 풍선 25개를 아래 버튼으로 터뜨리기
+// ---------------------------------------------------------------------
+function missionBalloon(p) {
+  return new Promise(res => {
+    mScene.background = new THREE.Color(0x7dd3fc);
+    mSun.position.set(4, 18, 12);
+    const LX = [-3.3, -1.1, 1.1, 3.3], TOP = 11, ZONE = 3.0, FALL = 2.6; // ZONE: 이 높이 아래가 터뜨리는 칸
+    const COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#a855f7'];
+    const KEYS = [['KeyD', 'Digit1', 'Numpad1'], ['KeyF', 'Digit2', 'Numpad2'], ['KeyJ', 'Digit3', 'Numpad3'], ['KeyK', 'Digit4', 'Numpad4']];
+    mPlane(60, 40, mat('#4ade80', {roughness: 1}), 0, 0, -6, -Math.PI / 2);
+    LX.forEach((x, i) => {
+      mBox(1.9, 0.12, 1.6, COLORS[i], x, 0.06, 0);
+      const zone = new THREE.Mesh(new THREE.BoxGeometry(1.9, ZONE, 0.3), new THREE.MeshBasicMaterial({color: 0xfbbf24, transparent: true, opacity: 0.16, depthWrite: false}));
+      zone.position.set(x, ZONE / 2, 0); mRoot.add(zone);
+      mBox(1.9, 0.06, 0.32, '#f59e0b', x, ZONE, 0);
+      const sign = makeLabel('DFJK'[i], COLORS[i], 1.1); sign.position.set(x, -0.35, 1.4); mRoot.add(sign);
+      if (i) mBox(0.08, TOP + 1, 0.08, '#e2e8f0', (LX[i - 1] + x) / 2, (TOP + 1) / 2, 0);
+    });
+    const pw = mPawn(p, 1.8); pw.position.set(0, 0, 2.2);
+    // 구름 몇 개
+    for (let i = 0; i < 6; i++) {
+      const c = new THREE.Mesh(new THREE.SphereGeometry(rand(0.8, 1.4), 14, 10), mat('#ffffff', {roughness: 1}));
+      c.position.set(rand(-12, 12), rand(8, 14), rand(-14, -8)); c.scale.y = 0.55; mRoot.add(c);
+    }
+    missionBox(`<div class="mhud">🎈 풍선 터뜨리기 <small>(노란 칸에 들어오면 눌러요 · ${BALLOON_NEED}개 이상 성공)</small><br>
+      <b id="mPop">터뜨림 0</b> · <span id="mMiss">놓침 0</span> · 남은 풍선 <span id="mLeft">${BALLOON_TOTAL}</span></div>
+      <div class="mbottom"><div class="laneBtns">${[0, 1, 2, 3].map(i => `<button type="button" class="btn" data-l="${i}" style="background:${COLORS[i]}">💥<br><small>${'DFJK'[i]}</small></button>`).join('')}</div></div>`, true);
+    const balloons = [], bursts = [];
+    let spawned = 0, popped = 0, missed = 0, done = false, nextSpawn = 0.8;
+    const hud = () => { $('#mPop').textContent = `터뜨림 ${popped}`; $('#mMiss').textContent = `놓침 ${missed}`; $('#mLeft').textContent = BALLOON_TOTAL - spawned; };
+    const makeBalloon = () => {
+      const g = new THREE.Group(), col = new THREE.Color().setHSL(Math.random(), 0.85, 0.55);
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.55, 20, 16), new THREE.MeshStandardMaterial({color: col, roughness: 0.25}));
+      body.scale.y = 1.2; body.castShadow = true;
+      const knot = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.16, 8), body.material); knot.position.y = -0.7; knot.rotation.x = Math.PI;
+      const str = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 1, 4), mat('#f8fafc')); str.position.y = -1.25;
+      g.add(body, knot, str); g.userData.col = col; return g;
+    };
+    const hitLane = i => {
+      if (done) return;
+      const b = $(`#mission [data-l="${i}"]`); if (b) { b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 90); }
+      const cand = balloons.filter(o => !o.gone && o.lane === i && o.m.position.y <= ZONE + 0.4).sort((a, c) => a.m.position.y - c.m.position.y)[0];
+      if (!cand) return;
+      cand.gone = true; mRoot.remove(cand.m); popped++; hud();
+      for (let k = 0; k < 10; k++) { // 터지는 조각
+        const s = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 5), new THREE.MeshBasicMaterial({color: cand.m.userData.col, transparent: true}));
+        s.position.copy(cand.m.position);
+        s.userData = {v: new THREE.Vector3(rand(-4, 4), rand(-2, 5), rand(-1, 3)), t: 0.45};
+        mRoot.add(s); bursts.push(s);
+      }
+      pw.position.y = 0.4; // 신나서 폴짝
+    };
+    document.querySelectorAll('#mission [data-l]').forEach(b => b.onpointerdown = e => { e.preventDefault(); hitLane(+b.dataset.l); });
+    mKeyDown = code => { const i = KEYS.findIndex(k => k.includes(code)); if (i >= 0) hitLane(i); };
+    const finish = () => {
+      if (done) return; done = true;
+      const ok = popped >= BALLOON_NEED;
+      missionEnd(ok, res, `${BALLOON_TOTAL}개 중 ${popped}개 터뜨림${ok ? '!' : ` (${BALLOON_NEED}개 필요)`}`);
+    };
+    mTick = (dt, now) => {
+      mCam.position.set(0, 5.2, 13.5); mCam.lookAt(0, 4.6, 0);
+      pw.position.y = Math.max(0, pw.position.y - dt * 2.5);
+      if (done) return;
+      nextSpawn -= dt;
+      if (spawned < BALLOON_TOTAL && nextSpawn <= 0) {
+        const lane = Math.floor(Math.random() * 4); // 같은 칸에 연달아 나올 수도 있음
+        const m = makeBalloon(); m.position.set(LX[lane], TOP, 0); mRoot.add(m);
+        balloons.push({lane, m, gone: false});
+        spawned++; hud();
+        nextSpawn = 0.38 + Math.random() * 0.42;
+      }
+      for (const o of balloons) {
+        if (o.gone) continue;
+        o.m.position.y -= dt * (TOP + 0.5) / FALL;
+        o.m.rotation.z = Math.sin(now / 300 + o.lane) * 0.12;
+        if (o.m.position.y < -0.5) { o.gone = true; mRoot.remove(o.m); missed++; hud(); }
+      }
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const s = bursts[i]; s.userData.t -= dt; s.position.addScaledVector(s.userData.v, dt); s.material.opacity = Math.max(0, s.userData.t / 0.45);
+        if (s.userData.t <= 0) { mRoot.remove(s); bursts.splice(i, 1); }
+      }
+      if (spawned >= BALLOON_TOTAL && balloons.every(o => o.gone)) finish();
+    };
+  });
+}
+
+// ---------------------------------------------------------------------
+// 미션 4: 감옥 복도 — 걸어가서 문 앞에서 E 키로 열기 (탈옥 문은 4개 중 무작위)
+// ---------------------------------------------------------------------
+function missionDoor(p) {
+  return new Promise(res => {
+    mScene.background = new THREE.Color(0x111827);
+    mHemi.intensity = 0.55; mSun.intensity = 0.5; mSun.position.set(3, 14, 10);
+    const DX = [-4.5, -1.5, 1.5, 4.5], WALLZ = -6, DW = 1.3, DH = 2.5, good = Math.floor(Math.random() * 4);
+    const brick = brickMat('#475569', '#334155');
+    mPlane(18, 16, mat('#374151', {roughness: 1}), 0, 0, -1, -Math.PI / 2);
+    mPlane(16, 6, brick, -8, 3, -1, 0, Math.PI / 2); mPlane(16, 6, brick, 8, 3, -1, 0, -Math.PI / 2);
+    // 문 자리만 비워 둔 앞쪽 벽
+    const edges = [-8, ...DX.flatMap(x => [x - DW / 2, x + DW / 2]), 8];
+    for (let i = 0; i < edges.length; i += 2) { const w = edges[i + 1] - edges[i]; if (w > 0.01) mPlane(w, DH, brick, (edges[i] + edges[i + 1]) / 2, DH / 2, WALLZ); }
+    mPlane(16, 6 - DH, brick, 0, DH + (6 - DH) / 2, WALLZ);
+    const doors = DX.map((x, i) => {
+      // 문틀
+      mBox(0.12, DH, 0.3, '#1f2937', x - DW / 2 - 0.06, DH / 2, WALLZ); mBox(0.12, DH, 0.3, '#1f2937', x + DW / 2 + 0.06, DH / 2, WALLZ);
+      mBox(DW + 0.24, 0.14, 0.3, '#1f2937', x, DH + 0.07, WALLZ);
+      const num = makeLabel(`${i + 1}번 문`, 'rgba(120,53,15,.95)', 1.5); num.position.set(x, DH + 0.55, WALLZ + 0.2); mRoot.add(num);
+      // 경첩을 축으로 열리는 문짝
+      const pivot = new THREE.Group(); pivot.position.set(x - DW / 2, 0, WALLZ + 0.02); mRoot.add(pivot);
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(DW, DH, 0.1), mat('#92400e', {roughness: 0.7})); panel.position.set(DW / 2, DH / 2, 0); panel.castShadow = true; pivot.add(panel);
+      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), mat('#fbbf24', {metalness: 0.7, roughness: 0.3})); knob.position.set(DW - 0.18, DH / 2, 0.08); pivot.add(knob);
+      // 문 너머: 탈옥 문은 햇빛 가득한 바깥, 나머지는 간수
+      if (i === good) {
+        mPlane(DW + 0.4, DH + 0.4, canvasMat(128, 256, (g, w, h) => {
+          const s = g.createLinearGradient(0, 0, 0, h); s.addColorStop(0, '#38bdf8'); s.addColorStop(0.7, '#fde68a'); s.addColorStop(0.7, '#4ade80'); s.addColorStop(1, '#16a34a');
+          g.fillStyle = s; g.fillRect(0, 0, w, h); g.fillStyle = '#fff7ae'; g.beginPath(); g.arc(w * 0.65, h * 0.25, 22, 0, Math.PI * 2); g.fill();
+        }, true), x, DH / 2, WALLZ - 1.2);
+        const sunL = new THREE.PointLight(0xfff1b8, 0, 7); sunL.position.set(x, 1.6, WALLZ - 0.6); mRoot.add(sunL); pivot.userData.light = sunL;
+      } else {
+        mPlane(DW + 0.4, DH + 0.4, mat('#450a0a', {roughness: 1}), x, DH / 2, WALLZ - 1.2);
+        const guard = makePerson('#1e3a8a'); dressPawn(guard, 'hat-cap'); guard.scale.setScalar(2); guard.position.set(x, 0, WALLZ - 0.8); mRoot.add(guard);
+        pivot.userData.guard = guard;
+      }
+      return {x, pivot};
+    });
+    const pw = mPawn(p); pw.position.set(0, 0, 4); pw.rotation.y = Math.PI;
+    mTouch(true);
+    missionBox(`<div class="mhud">🚪 탈옥 문을 찾아 걸어가세요! <span class="mt" id="mT"></span><br><small>WASD 이동 · 문 앞에서 <b>E</b> 키로 열기</small></div>
+      <div class="mbottom" id="mPromptBox"></div>`, true);
+    let near = -1, done = false, phase = 0, yaw = Math.PI;
+    const camPos = new THREE.Vector3(0, 5.5, 11);
+    const setPrompt = i => {
+      if (i === near) return; near = i;
+      $('#mPromptBox').innerHTML = i < 0 ? '' : `<button type="button" class="btn gold mPrompt" id="mOpen">🚪 <b>E</b> 키를 눌러 ${i + 1}번 문 열기</button>`;
+      if (i >= 0) $('#mOpen').onclick = () => open(i);
+    };
+    const open = async i => {
+      if (done) return; done = true; stop(); setPrompt(-1); mTouch(false);
+      const d = doors[i];
+      await tween(700, k => { d.pivot.rotation.y = -1.9 * easeOut(k); if (d.pivot.userData.light) d.pivot.userData.light.intensity = 2.2 * k; });
+      if (i === good) {
+        missionBox(`<div class="mhud">🌅 ${i + 1}번 문 너머로 햇빛이…! 바깥이다!</div>`, true);
+        pw.rotation.y = Math.PI;
+        const z0 = pw.position.z, x0 = pw.position.x;
+        await tween(1100, k => { pw.position.set(lerp(x0, d.x, k), 0, lerp(z0, WALLZ - 1, k)); poseWalk(pw, (k * 4) % 1); });
+        pw.visible = false;
+        missionEnd(true, res, `${i + 1}번 문이 정답! 바깥으로 탈출!`);
+      } else {
+        const gd = d.pivot.userData.guard, gl = makeLabel('👮 거기 서!', 'rgba(185,28,28,.95)', 2); gl.position.set(0, 1.1, 0); gd.add(gl);
+        missionBox(`<div class="mhud">👮 간수가 기다리고 있었다…! (정답은 ${good + 1}번 문)</div>`, true);
+        await tween(800, k => { gd.position.z = lerp(WALLZ - 0.8, WALLZ + 0.9, k); poseWalk(gd, (k * 3) % 1); });
+        missionEnd(false, res, `${i + 1}번 문에는 간수가… (정답: ${good + 1}번)`);
+      }
+    };
+    mKeyDown = code => { if ((code === 'KeyE' || code === 'Enter' || code === 'Space') && near >= 0) open(near); };
+    const stop = missionTimer(25, left => { const t = $('#mT'); if (t) t.textContent = `⏱ ${Math.ceil(left)}초`; }, () => {
+      if (done) return; done = true; setPrompt(-1); missionEnd(false, res, '시간 초과! 간수에게 들켰어요');
+    });
+    mTick = (dt, now) => {
+      if (!done) {
+        const {ix, iz} = mInput();
+        if (ix || iz) {
+          pw.position.x = clamp(pw.position.x + ix * 5 * dt, -7.4, 7.4);
+          pw.position.z = clamp(pw.position.z + iz * 5 * dt, WALLZ + 0.6, 6);
+          yaw = Math.atan2(ix, iz); phase += dt * 2.6; poseWalk(pw, phase % 1);
+        } else poseWalk(pw, 0);
+        let dy = yaw - pw.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); pw.rotation.y += dy * Math.min(1, dt * 12);
+        // 문 앞에 서면 E 안내
+        const i = doors.findIndex(d => Math.abs(pw.position.x - d.x) < 0.95 && pw.position.z < WALLZ + 2.2);
+        setPrompt(i);
+      }
+      camPos.lerp(new THREE.Vector3(pw.position.x * 0.7, 5.2, pw.position.z + 7), Math.min(1, dt * 4));
+      mCam.position.copy(camPos); mCam.lookAt(pw.position.x * 0.8, 1.4, pw.position.z - 3);
+    };
+  });
+}
+
+// ---------------------------------------------------------------------
+// 미션 5: 용암 파쿠르 — WASD 이동 · 스페이스 점프, 앞으로 점프 4번 + 회오리 점프 3번 (떨어지면 실패)
+//  회오리 구간(5번째 발판부터)은 발판 사이를 1칸짜리 벽이 막고 있어서, 옆으로 돌면서 점프해 벽을 돌아 넘어가야 함 🌪️
+// ---------------------------------------------------------------------
+function missionParkour(p) {
+  return new Promise(res => {
+    const FWD = 4, TW = 3, LAST = FWD + TW;
+    mScene.background = new THREE.Color(0x2a0a0a); mScene.fog = new THREE.Fog(0x2a0a0a, 18, 55);
+    mHemi.intensity = 0.7; mSun.intensity = 0.9;
+    const lava = mPlane(200, 200, new THREE.MeshStandardMaterial({color: 0xea580c, emissive: 0xc2410c, emissiveIntensity: 0.8, roughness: 0.6}), 0, -3, -20, -Math.PI / 2);
+    // 발판: 0번 출발 → 1~4번 앞으로 점프 → 5~7번 회오리 점프 (7번이 도착 🏁)
+    const plats = [], walls = [];
+    const WALL_W = 1.8, WALL_D = 0.4, R = 0.3; // 벽 폭(발판보다 넓음) · 두께 · 캐릭터 몸 반지름
+    let front = 1.5; // 바로 앞 발판의 앞쪽 끝(z)
+    for (let i = 0; i <= LAST; i++) {
+      const tw = i > FWD;
+      const size = i === 0 ? 3 : i === LAST ? 1.2 : tw ? 1.0 : 1.8;
+      const gap = i === 0 ? 0 : tw ? 1.2 + Math.random() * 0.4 : 1.3 + Math.random() * 0.8;
+      const z = i === 0 ? 0 : front - gap - size / 2;
+      // 회오리 구간은 바로 앞 발판과 일직선 → 가운데를 벽이 막음
+      const x = i === 0 ? 0 : tw ? plats[i - 1].x : clamp(plats[i - 1].x + rand(-1, 1), -2, 2);
+      const top = i === 0 ? 0 : tw ? rand(-0.1, 0.1) : rand(-0.3, 0.3);
+      const col = i === LAST ? '#16a34a' : tw ? '#64748b' : i === 0 ? '#57534e' : '#78716c';
+      if (tw) {
+        // 1칸짜리 벽: 용암 바닥부터 높이 솟아 있어서 넘어갈 수 없음 → 옆으로 돌아서 점프
+        const wz = front - gap / 2, wTop = Math.max(top, plats[i - 1].top) + 3.4;
+        mBox(WALL_W, wTop + 3, WALL_D, '#44403c', x, (wTop - 3) / 2, wz);
+        const wl = makeLabel('🌪️ 옆으로 돌아서!', 'rgba(14,116,144,.9)', 1.7); wl.position.set(x, plats[i - 1].top + 1.6, wz + WALL_D / 2 + 0.05); mRoot.add(wl);
+        walls.push({x, z: wz, hw: WALL_W / 2, hd: WALL_D / 2, top: wTop});
+      }
+      const box = mBox(size, 0.6, size, col, x, top - 0.3, z);
+      plats.push({x, z, top, size, box});
+      front = z - size / 2;
+      if (i > 0 && i <= FWD) { const nl = makeLabel(String(i), 'rgba(15,23,42,.8)', 0.8); nl.position.set(x, top + 0.35, z + size / 2 + 0.05); mRoot.add(nl); }
+    }
+    // 도착 깃발
+    const G = plats[LAST];
+    mBox(0.08, 2.4, 0.08, '#e5e7eb', G.x + 0.45, G.top + 1.2, G.z);
+    const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.55), new THREE.MeshStandardMaterial({color: 0xef4444, side: THREE.DoubleSide})); flag.position.set(G.x + 0.9, G.top + 2.1, G.z); mRoot.add(flag);
+    const pw = mPawn(p, 1.8);
+    const whirl = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.05, 8, 32, Math.PI * 1.4), new THREE.MeshBasicMaterial({color: 0xbae6fd, transparent: true, opacity: 0.8}));
+    whirl.rotation.x = Math.PI / 2; whirl.visible = false; mRoot.add(whirl);
+    mTouch(true);
+    missionBox(`<div class="mhud">🤸 지옥의 파쿠르 <span class="mt" id="mT"></span><br><span id="pkInfo"></span><br>
+      <small>WASD 이동 · 스페이스 점프 · 🌪️ 구간은 앞을 막은 <b>벽을 옆으로 돌면서</b> 점프!</small></div>`, true);
+    const SPEED = 5, GRAV = 22, JUMP_V = 8.5, FOOT = 0.25;
+    let px = 0, py = 0, pz = 0, vy = 0, on = 0, spin = 0, best = 0, done = false, fell = false, phase = 0, yaw = Math.PI;
+    const camPos = new THREE.Vector3(0, 4.5, 7.5);
+    const info = () => { $('#pkInfo').innerHTML = `➡️ 앞으로 점프 <b>${Math.min(best, FWD)}</b> / ${FWD} · 🌪️ 회오리 점프 <b>${Math.max(0, best - FWD)}</b> / ${TW}`; };
+    info();
+    mKeyDown = code => {
+      if (code !== 'Space' || done || fell) return;
+      if (on == null) return;
+      vy = JUMP_V; on = null;
+      if (best >= FWD) spin = 1; // 🌪️ 회오리 구간에서는 빙글빙글 돌면서 점프
+    };
+    const finish = ok => {
+      if (done) return; done = true; stop();
+      setTimeout(() => missionEnd(ok, res, ok ? '앞으로 점프 4번 + 회오리 점프 3번 성공!' : fell ? '용암에 떨어졌어요…' : '시간 초과!'), ok ? 500 : 700);
+    };
+    const stop = missionTimer(60, left => { const t = $('#mT'); if (t) t.textContent = `⏱ ${Math.ceil(left)}초`; }, () => finish(false));
+    const over = pl => Math.abs(px - pl.x) <= pl.size / 2 + FOOT && Math.abs(pz - pl.z) <= pl.size / 2 + FOOT;
+    mTick = (dt, now) => {
+      lava.material.emissiveIntensity = 0.7 + Math.sin(now / 300) * 0.15;
+      flag.rotation.y = Math.sin(now / 250) * 0.25;
+      if (!done && !fell) {
+        const {ix, iz} = mInput();
+        px += ix * SPEED * dt; pz += iz * SPEED * dt;
+        pz = Math.min(pz, 1.5 - FOOT); // 출발 발판 뒤로는 못 감
+        // 벽에 부딪히면 밀려남 (벽을 옆으로 돌아가야 함)
+        for (const w of walls) {
+          if (py >= w.top) continue;
+          const ox = w.hw + R - Math.abs(px - w.x), oz = w.hd + R - Math.abs(pz - w.z);
+          if (ox > 0 && oz > 0) { if (ox < oz) px += Math.sign(px - w.x || 1) * ox; else pz += Math.sign(pz - w.z || 1) * oz; }
+        }
+        if (ix || iz) { yaw = Math.atan2(ix, iz); if (on != null) phase += dt * 2.6; }
+        if (on != null && !over(plats[on])) on = null; // 발판 끝을 벗어나면 떨어짐
+        if (on == null) {
+          const prev = py;
+          vy -= GRAV * dt; py += vy * dt;
+          if (vy < 0) {
+            for (let i = 0; i < plats.length; i++) {
+              const pl = plats[i];
+              if (prev >= pl.top - 0.001 && py <= pl.top && over(pl)) {
+                py = pl.top; vy = 0; on = i; spin = 0;
+                if (i > best) { best = i; info(); toast(i <= FWD ? `➡️ 앞으로 점프 ${i}/${FWD}!` : `🌪️ 회오리 점프 ${i - FWD}/${TW}!`); }
+                if (i === LAST) finish(true);
+                break;
+              }
+            }
+          }
+          if (py < -2.4) { fell = true; finish(false); }
+        }
+      } else if (fell) { py = Math.max(-4, py - dt * 2); }
+      // 캐릭터 모습
+      pw.position.set(px, py + (on != null && (mkeys.size || joy.x || joy.y) ? Math.abs(Math.sin(phase * Math.PI * 2)) * 0.12 : 0), pz);
+      if (spin) { spin += dt; pw.rotation.y += dt * 26; whirl.visible = true; whirl.position.set(px, py + 0.6, pz); whirl.rotation.z += dt * 18; }
+      else {
+        whirl.visible = false;
+        let dy = yaw - pw.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); pw.rotation.y += dy * Math.min(1, dt * 12);
+      }
+      if (on != null && (mkeys.size || joy.x || joy.y)) poseWalk(pw, phase % 1); else poseWalk(pw, 0);
+      if (fell) pw.rotation.z += dt * 4;
+      // 카메라: 뒤쪽 위에서 따라감
+      // 회오리 구간에서는 벽 너머 발판이 보이도록 카메라를 더 높이
+      camPos.lerp(new THREE.Vector3(px * 0.6, Math.max(py, 0) + (best >= FWD ? 6.4 : 4.6), pz + 7.5), Math.min(1, dt * 4));
+      mCam.position.copy(camPos); mCam.lookAt(px * 0.8, Math.max(py, -1) + 0.6, pz - 3.5);
+      mSun.position.set(px + 3, 20, pz + 2); mSun.target.position.set(px, 0, pz);
+    };
+  });
+}
+
+// bonus: ⏸ 타임스톱으로 얻은 추가 굴리기 (마트 월급·귀신 턴 차감 없음)
+async function takeTurn(p, bonus = false) {
   setActive(p);
   // 온라인: 차례가 시작될 때 모든 기기가 여기서 한 번 맞춰짐 (타코·연결 끊김도 이때 반영)
   if (NET) await decide(p, () => 'turn', 'turn', '⏳ 다른 플레이어를 기다리는 중…');
   await sleep(p.ai ? 450 : 150);
+  // ⏪ 뒤로 가기 카드로 아직 뒤로 가는 중이면 이번 차례는 못 함 (온라인은 조작하는 기기 기준으로 맞춤)
+  if (p.backing) {
+    const bk = p.backing;
+    const busy = NET ? await decide(p, () => !bk.done, false) : !bk.done;
+    if (busy) {
+      $('#diceResult').textContent = '⏪ 뒤로 가는 중이라 할 수 없어요!';
+      addLog(`⏪ ${nm(p)} 아직 뒤로 가는 중… 이번 차례는 할 수 없어요`); toast(`⏪ ${p.name} 뒤로 가는 중이라 할 수 없어요!`);
+      await sleep(1200);
+      return;
+    }
+    p.backing = null;
+    if (!bk.done) { bk.cancel = true; snapPawn(p); } // 다른 기기에서 먼저 도착했으면 여기서도 바로 도착 처리
+    addLog(`⏪ ${nm(p)} ${TILES[p.pos].name}에 도착!`); toast(`⏪ ${p.name} ${TILES[p.pos].name} 도착!`); await sleep(500);
+    await land(p); updateUI();
+    if (gameOver || p.bankrupt || p.jail > 0 || p.island > 0 || p.backing) return;
+  }
   // 🛒 마트 직원: 딱 7단계(마트)인 건물이 하나라도 있으면 매 턴 70만원 (8단계 이상은 해당 없음)
-  if (p.job === 'mart' && TILES.some(t => t.owner === p.id && t.level === 7)) {
+  if (!bonus && p.job === 'mart' && TILES.some(t => t.owner === p.id && t.level === 7)) {
     const amt = 700000 * earnMul(p);
     p.cash += amt; floatMoney(p, amt);
     addLog(`🛒 ${nm(p)} 마트 직원 월급 +${fmt(amt)}`); toast(`🛒 ${p.name} 마트 직원 월급 +${fmt(amt)}`); updateUI(); await sleep(500);
   }
   let doubles = 0;
   rollAgain = 0;
+  // 🚔 감옥 턴마다 50% 확률로 탈옥 미션 등장 → 성공하면 바로 풀려나서 이번 턴에 주사위를 굴림
+  if (p.jail > 0 && !bonus && grand() < JAIL_MISSION_CHANCE) {
+    const m = MISSIONS[Math.floor(grand() * MISSIONS.length)];
+    addLog(`🚔 ${nm(p)} <b>미션 클리어하기 (탈옥 가능)</b> 등장! ${m.e} ${m.n}`);
+    const ok = await jailMission(p, m);
+    if (gameOver) return;
+    if (ok) {
+      p.jail = 0; addLog(`🎉 ${nm(p)} ${m.e} 미션 성공! 탈옥!`); toast(`🎉 ${p.name} 미션 성공! 탈옥!`); updateUI(); await sleep(700);
+    } else { addLog(`${nm(p)} ${m.e} 미션 실패… 더블로 탈출을 노립니다`); toast('💥 미션 실패… 더블에 도전!'); await sleep(700); }
+  }
   // 감옥: 더블로만 탈출
   if (p.jail > 0) {
     if (p.ai) await sleep(400);
@@ -2023,16 +2840,19 @@ async function takeTurn(p) {
     return;
   }
   const haunted = p.ghost > 0;
-  if (haunted) { p.ghost--; addLog(`👻 ${nm(p)} 귀신이 따라다니는 중… (남은 ${p.ghost}턴)`); updateUI(); }
+  if (haunted && !bonus) { p.ghost--; addLog(`👻 ${nm(p)} 귀신이 따라다니는 중… (남은 ${p.ghost}턴)`); updateUI(); }
   while (!gameOver && !p.bankrupt) {
-    const [a, b] = await rollDice(p);
+    const helper = await askHelper(p);
+    if (gameOver) return;
+    const [a, b, c] = await rollDice(p, false, helper);
     if (a === b && ++doubles >= 3) { addLog(`🚨 ${nm(p)} 3연속 더블! 과속으로 감옥행`); toast('🚨 3연속 더블! 감옥으로!'); await sendToJail(p); return; }
     pendingDouble = a === b;
-    let total = a + b;
+    const base = a + b + c;
+    let total = base;
     if (p.job === 'santa' && grand() < 0.1) {
       total *= 2;
-      $('#diceResult').textContent = `🎅 산타의 선물! ${a + b} × 2 = ${total}`;
-      addLog(`🎅 ${nm(p)} 산타의 선물! 주사위 ${a + b} → <b>${total}</b>`); toast(`🎅 산타의 선물! ${a + b} → ${total}칸`); await sleep(700);
+      $('#diceResult').textContent = `🎅 산타의 선물! ${base} × 2 = ${total}`;
+      addLog(`🎅 ${nm(p)} 산타의 선물! 주사위 ${base} → <b>${total}</b>`); toast(`🎅 산타의 선물! ${base} → ${total}칸`); await sleep(700);
     }
     if (haunted) {
       const minus = 1 + Math.floor(grand() * 100), steps = total - minus;
@@ -2043,7 +2863,7 @@ async function takeTurn(p) {
     } else await moveSteps(p, total);
     await land(p);
     updateUI();
-    if (a === b && p.island === 0 && p.jail === 0 && !p.bankrupt && !gameOver) {
+    if (a === b && p.island === 0 && p.jail === 0 && !p.bankrupt && !gameOver && !p.backing) {
       rollAgain = doubles;
       addLog(`🎲 ${nm(p)} 더블! 한 번 더 굴립니다`);
       toast(`🎲 더블! ${p.name} 한 번 더!`); await sleep(700); continue;
@@ -2052,16 +2872,41 @@ async function takeTurn(p) {
     return;
   }
 }
+// 타임스톱 화면 효과: 화면이 푸르스름하게 멈춘 느낌 + 위쪽에 안내
+function setTimeStopFx(p) {
+  let el = $('#timeStopFx');
+  if (!p) { if (el) el.style.display = 'none'; return; }
+  if (!el) { el = document.createElement('div'); el.id = 'timeStopFx'; document.body.appendChild(el); }
+  el.innerHTML = `<div class="ts">⏸ 타임스톱 · <b style="color:${p.color}">${esc(p.name)}</b>만 움직이는 중${p.timeStop ? ` (남은 ${p.timeStop}번)` : ' (마지막)'}</div>`;
+  el.style.display = 'block';
+}
 async function gameLoop() {
   while (!gameOver) {
     const p = players[cur];
-    if (!p.bankrupt) await takeTurn(p);
+    if (!p.bankrupt) {
+      await takeTurn(p);
+      // ⏸ 타임스톱: 모두 멈춘 채 나만 주사위를 더 굴림 (감옥·섬에 가면 끝)
+      while (p.timeStop > 0 && !gameOver && !p.bankrupt && !p.jail && !p.island) {
+        p.timeStop--;
+        setTimeStopFx(p);
+        addLog(`⏸ ${nm(p)} 타임스톱! 모두 멈춘 사이 한 번 더 굴립니다 (남은 ${p.timeStop}번)`);
+        toast(`⏸ 타임스톱! ${p.name}만 움직여요`); await sleep(900);
+        await takeTurn(p, true);
+      }
+      p.timeStop = 0; setTimeStopFx(null);
+    }
     if (gameOver) break;
     cur = (cur + 1) % players.length;
     if (cur === 0) {
       round++;
       if (round > maxRounds) { endGame(`${maxRounds}라운드 종료! 총자산 1위가 승리합니다.`); break; }
       addLog(`<span style="color:#94a3b8">── 라운드 ${round} ──</span>`);
+      // 😈 악마 모드 방: 모두의 턴이 한 바퀴 지날 때마다 10% 확률로 악마 모드 (정화! 카드가 나올 때까지 계속)
+      if (demonRoom && !demonMode && grand() < DEMON_CHANCE) {
+        setDemonMode(true);
+        addLog('😈 <b style="color:#f87171">악마 모드 발동!</b> 땅이 검붉게 물들고 나가는 돈이 1.5배! 행운 카드도 무서워집니다…');
+        toast('😈 악마 모드 발동!! 나가는 돈 1.5배'); await sleep(1500);
+      }
       updateUI();
     }
   }
@@ -2350,10 +3195,12 @@ function startGame(cfg, net) {
   NET = net;
   maxRounds = cfg.maxRounds || Infinity;
   SPEED = cfg.speed || 1;
+  allJail = !!cfg.allJail;
+  demonRoom = !!cfg.demon; demonMode = false;
   if (net) seedRng(cfg.seed);
   players = cfg.players.map((c, i) => ({
     id: i, name: c.name, ai: c.ai, color: c.color, ctrl: c.ctrl, left: false, me: !!c.me, hat: SHOP_IDS.has(c.hat) ? c.hat : null, job: JOB_IDS.has(c.job) ? c.job : 'newbie', shape: SHAPES.has(c.shape) ? c.shape : 'ball',
-    cash: START_CASH, pos: 0, island: 0, jail: 0, freePass: 0, tacos: 0, lemonade: 0, ghost: 0, bankrupt: false, pawn: null,
+    cash: START_CASH, pos: 0, island: 0, jail: 0, freePass: 0, tacos: 0, lemonade: 0, helpers: 0, ghost: 0, bankrupt: false, pawn: null,
   }));
   players.forEach(p => {
     p.pawn = makePerson(p.color, p.shape); p.pawn.position.copy(pawnSpot(p.id, 0)); p.pawn.rotation.y = -Math.PI / 2;
@@ -2363,6 +3210,8 @@ function startGame(cfg, net) {
   hideLobby(); cam.theta = 0.42; cam.phi = 0.88; cam.r = 25;
   addLog(`게임 시작! 시작 자금 ${fmt(START_CASH)}`);
   if (net) { const me = players.find(isLocal); toast(`🌐 온라인 게임 시작!${me ? ` 나는 ${me.name}` : ''}`); }
+  if (allJail) { addLog(`🚔 <b>${ALL_JAIL_ROOM}번 방 특별 규칙</b>: 어느 칸에 멈춰도 전부 감옥!`); setTimeout(() => toast(`🚔 ${ALL_JAIL_ROOM}번 방: 어디에 멈춰도 전부 감옥!`), 2000); }
+  if (demonRoom) { addLog(`😈 <b>${DEMON_ROOM}번 방 특별 규칙</b>: 모두의 턴이 지날 때마다 10% 확률로 악마 모드! (✨정화! 카드로 해제)`); setTimeout(() => toast(`😈 ${DEMON_ROOM}번 방: 악마 모드가 찾아올 수 있어요!`), 2600); }
   updateUI();
   gameLoop();
 }
@@ -2613,6 +3462,9 @@ const portals = ROOM_COLORS.map((col, i) => {
   const glow = new THREE.Mesh(new THREE.CircleGeometry(1.25, 40, 0, Math.PI), new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: 0.35, side: THREE.DoubleSide}));
   glow.position.y = 0.3;
   const sign = makeLabel(`🚪 방 ${k}`, col, 2.6); sign.position.y = 2.55;
+  // 방 위 모드 표시: 1번 방은 일반 모드, 3번 방은 악마 모드
+  const modeTxt = k === 1 ? '🙂 일반 모드' : k === DEMON_ROOM ? '😈 악마 모드' : null;
+  if (modeTxt) { const ms = makeLabel(modeTxt, k === DEMON_ROOM ? '#7f1d1d' : '#166534', 2.6); ms.position.y = 3.15; g.add(ms); }
   const status = makeLabel('확인 중…', 'rgba(15,23,42,.85)', 2.8); status.position.y = 2.0;
   const seats = new THREE.Group(); seats.position.set(0, 0.3, 1.25);
   g.add(base, arch, glow, sign, status, seats);
@@ -2947,12 +3799,12 @@ function startRoomGame() {
   const used = new Set();
   const pickColor = want => {
     if (want && !used.has(want)) { used.add(want); return want; }
-    const c = PALETTE.map(x => x[0]).find(h => !used.has(h)); used.add(c); return c;
+    const c = randomFreeColor(h => used.has(h)); used.add(c); return c;
   };
   const ps = r.members.map((m, i) => ({name: m.name, ai: false, color: pickColor(m.color), hat: m.hat, job: m.job, shape: m.shape, ctrl: m.id, me: i === 0}));
   let ai = 0;
   while (ps.length < r.max) ps.push({name: AI_NAMES[ai++] || '컴퓨터', ai: true, color: pickColor(null), hat: null, job: randomJob(), ctrl: null});
-  const cfg = {maxRounds: r.rounds, speed: 1, seed: Math.floor(Math.random() * 2147483647), players: ps};
+  const cfg = {maxRounds: r.rounds, speed: 1, seed: Math.floor(Math.random() * 2147483647), players: ps, allJail: r.k === ALL_JAIL_ROOM, demon: r.k === DEMON_ROOM};
   // 받는 쪽에서는 me 표시를 쓰지 않음 (온라인은 연결 주소로 나를 찾음)
   for (const g of r.guests.values()) try { g.conn.send({t: 'start', cfg}); } catch (e) {}
   startGame(cfg, {me: r.id, hostId: r.id, isHost: true,
@@ -3006,6 +3858,8 @@ function renderRoomPanel(d) {
   lastPanelKey = key;
   const H = d.isHost;
   el.innerHTML = `<h3>🚪 방 ${d.k} ${H ? '<span class="tag" style="background:#78350f;color:#fde68a">👑 내가 방장</span>' : ''}</h3>
+    ${d.k === ALL_JAIL_ROOM ? '<div class="netMsg" style="margin-top:0;color:#fca5a5;font-weight:800">🚔 특별 규칙: 이 방은 어느 칸에 멈춰도 전부 감옥!</div>' : ''}
+    ${d.k === DEMON_ROOM ? '<div class="netMsg" style="margin-top:0;color:#fca5a5;font-weight:800">😈 악마 모드 방: 모두의 턴이 지날 때마다 10% 확률로 악마 모드! (나가는 돈 1.5배, ✨정화! 카드로 해제)</div>' : ''}
     <div class="timer" id="roomTimer">⏱ ${d.left}</div>
     <div class="netMsg" id="roomMsg" style="margin-top:0">${full ? '모두 모였어요! 곧 시작합니다 🎉' : `${d.left}초 뒤 자동 시작 · 빈 자리는 AI가 채워요`}</div>
     ${Array.from({length: d.max}, (_, i) => {
@@ -3037,18 +3891,18 @@ let plazaNet = null, plazaIv = null;
 const ghosts = new Map(); // peer id → {obj, key, x, z, y, r, tx, tz, ty, tr, phase}
 const finite = (v, a, b) => (typeof v === 'number' && isFinite(v)) ? clamp(v, a, b) : 0;
 function myPlazaState(id) {
-  return {id, n: profile.name, j: profile.job, c: profile.color, h: profile.hat, sh: profile.shape,
+  return {id, n: profile.name, j: profile.job, c: profile.color, h: profile.hat, sh: profile.shape, t: plazaNet ? plazaNet.since : 0,
     x: +av.pos.x.toFixed(2), z: +av.pos.z.toFixed(2), y: +av.y.toFixed(2), r: +(avatar ? avatar.rotation.y : 0).toFixed(2)};
 }
 function cleanState(s) {
   if (!s || typeof s.id !== 'string') return null;
   return {id: s.id.slice(0, 64), n: String(s.n || '손님').slice(0, 10), j: JOB_IDS.has(s.j) ? s.j : 'newbie', c: okColor(s.c) || '#94a3b8',
-    h: SHOP_IDS.has(s.h) ? s.h : null, sh: SHAPES.has(s.sh) ? s.sh : 'ball',
+    h: SHOP_IDS.has(s.h) ? s.h : null, sh: SHAPES.has(s.sh) ? s.sh : 'ball', t: finite(s.t, 0, 1e15),
     x: finite(s.x, -16, 16), z: finite(s.z, -16, 16), y: finite(s.y, 0, 5), r: finite(s.r, -20, 20)};
 }
 function startPlaza() {
   if (plazaNet || typeof Peer === 'undefined' || !profile) return;
-  const pz = plazaNet = {peer: null, isHub: false, id: null, conns: new Map(), states: new Map(), hubConn: null};
+  const pz = plazaNet = {peer: null, isHub: false, id: null, conns: new Map(), states: new Map(), hubConn: null, since: Date.now()};
   plazaTryHub(pz);
   plazaIv = setInterval(() => plazaSend(pz), 120);
 }
@@ -3132,10 +3986,25 @@ function applyGhosts(list, myId) {
       obj.position.set(g.x, 0, g.z);
       ghosts.set(s.id, g);
     }
-    g.tx = s.x; g.tz = s.z; g.ty = s.y; g.tr = s.r; g.c = s.c;
+    g.tx = s.x; g.tz = s.z; g.ty = s.y; g.tr = s.r; g.c = s.c; g.t = s.t;
   }
   for (const id of [...ghosts.keys()]) if (!seen.has(id)) removeGhost(id);
+  resolveColorClash(myId);
   refreshShopColors();
+}
+// 색이 겹치면 광장에 나중에 들어온 사람이 남는 기본 색으로 자동으로 바뀜
+// (같은 시각이면 id로 정해서 두 사람이 동시에 바뀌지 않게)
+function resolveColorClash(myId) {
+  if (!plazaNet || !profile || !lobbyOn || inRoom()) return; // 방에 들어가 있거나 게임 중이면 바꾸지 않음
+  const mine = (profile.color || '').toLowerCase(), since = plazaNet.since;
+  const clash = [...ghosts.entries()].some(([id, g]) => g.c && g.c.toLowerCase() === mine && (g.t < since || (g.t === since && id < myId)));
+  if (!clash) return;
+  const used = usedColors();
+  const free = randomFreeColor(h => used.has(h.toLowerCase()) || h.toLowerCase() === mine);
+  if (!free) return; // 남는 색이 없으면 그대로 둠
+  profile.color = free;
+  afterShopChange(`🎨 다른 사람과 색이 겹쳐서 ${(PALETTE.find(x => x[0] === free) || [])[1]}(으)로 바뀌었어요`);
+  toast(`🎨 색이 겹쳐서 ${(PALETTE.find(x => x[0] === free) || [])[1]}(으)로 자동 변경!`);
 }
 // 다른 사람이 쓰는 색깔 목록이 바뀌면 열려 있는 상점을 다시 그림
 let lastUsedSig = '';
@@ -3214,7 +4083,7 @@ async function introGo() {
 function enterLobby() {
   setupCfg[0].name = profile.name; setupCfg[0].color = profile.color;
   setupCfg.slice(1).forEach(c => {
-    if (c.color === profile.color) c.color = PALETTE.map(x => x[0]).find(h => !setupCfg.some(o => o.color === h));
+    if (c.color === profile.color) c.color = randomFreeColor(h => setupCfg.some(o => o.color === h)) || c.color;
   });
   renderRows();
   showLobby();
