@@ -141,7 +141,7 @@ body.touch #shopPrompt{cursor:pointer}
 .shopItem.taken{opacity:.35;cursor:not-allowed}
 #timeStopFx{position:fixed;inset:0;pointer-events:none;z-index:4;display:none;background:radial-gradient(ellipse at center,rgba(56,189,248,0) 45%,rgba(30,64,175,.45) 100%);box-shadow:inset 0 0 0 4px rgba(125,211,252,.6);animation:tsPulse 2s ease-in-out infinite}
 #timeStopFx .ts{position:absolute;top:118px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(15,23,42,.85);color:#e0f2fe;font-weight:800;font-size:14px;white-space:nowrap;border:1px solid rgba(125,211,252,.6)}
-#demonFx{position:fixed;inset:0;pointer-events:none;z-index:4;display:none;background:radial-gradient(ellipse at center,rgba(127,29,29,0) 40%,rgba(127,29,29,.55) 100%);box-shadow:inset 0 0 0 4px rgba(239,68,68,.65);animation:tsPulse 2s ease-in-out infinite}
+#demonFx{position:fixed;inset:0;pointer-events:none;z-index:4;display:none;background:radial-gradient(ellipse at center,rgba(20,0,0,.35) 30%,rgba(60,0,0,.8) 100%);box-shadow:inset 0 0 0 4px rgba(239,68,68,.65);animation:tsPulse 2s ease-in-out infinite}
 #demonFx .dm{position:absolute;top:118px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);padding:8px 16px;border-radius:999px;background:rgba(17,17,17,.9);color:#fecaca;font-weight:800;font-size:14px;text-align:center;border:1px solid rgba(239,68,68,.7)}
 @keyframes tsPulse{50%{box-shadow:inset 0 0 0 8px rgba(125,211,252,.35)}}
 /* 🚔 탈옥 미션 (3D 미션 공간 위에 뜨는 안내·버튼) */
@@ -456,7 +456,8 @@ const MAX_ANISO = renderer.capabilities.getMaxAnisotropy();
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x3a4a5a, 0.75));
+const hemi = new THREE.HemisphereLight(0xffffff, 0x3a4a5a, 0.75);
+scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff4e0, 0.75);
 sun.position.set(9, 22, 12);
 sun.castShadow = true;
@@ -1003,8 +1004,8 @@ function updateTile(i, pop) {
   const t = TILES[i], o = tileObjs[i];
   const owner = t.owner != null ? players[t.owner] : null;
   // 😈 악마 모드: 땅이 검은색·빨간색으로 번갈아 바뀜 (주인 색 테두리와 건물은 그대로)
-  o.baseMat.color.set(owner ? owner.color : demonMode ? (i % 2 ? '#b71c1c' : '#111111') : '#d7ccc8');
-  o.labMat.color.set(demonMode ? (i % 2 ? '#ff5a5a' : '#5a5a5a') : '#ffffff');
+  o.baseMat.color.set(owner ? owner.color : demonMode ? (i % 2 ? '#7f0000' : '#050505') : '#d7ccc8');
+  o.labMat.color.set(demonMode ? (i % 2 ? '#c43c3c' : '#3a3a3a') : '#ffffff');
   while (o.deco.children.length) o.deco.remove(o.deco.children[0]);
   if (!owner) return;
   if (t.type === 'tour') {
@@ -1572,10 +1573,10 @@ $('#helpBtn').onclick = () => $('#modalWrap').style.display !== 'flex' && modal(
   <li>단계: 1 땅 → 2 깃발 → 3 집 → 4 빌딩 → 5 아파트 → 6 상점 → 7 마트 → 8 학원 → 9 학교 → <b>10 랜드마크</b></li>
   <li>건설비: 2단계 +5만, 3~4단계 +10만, 5~9단계 +30만. 10단계는 행운 카드(15%)로만!</li>
   <li>남의 땅에서는 통행료를 내고, <b>2배 가격으로 인수</b>할 수 있어요 (랜드마크는 인수 불가).</li>
-  <li><b>🚔 감옥</b>: 3턴 동안 수감, 더블이 나와야 탈출. 감옥 턴마다 50% 확률로 <b>탈옥 미션</b>(✍️받아쓰기 · 🥄숟가락 땅굴 · 🎈풍선 · 🚪문 고르기 · 🤸파쿠르)이 나오고, 성공하면 바로 탈옥! <b>🏝️ 섬</b>: 레모네이드를 받고 1턴 휴식. <b>🚌 버스</b>: 원하는 칸으로 무료 이동 (가장 가까운 길: 대각선·뒤로).</li>
+  <li><b>🚔 감옥</b>: 3턴 동안 수감, 더블이 나와야 탈출. 감옥 턴마다 <b>항상 탈옥 미션</b>(✍️받아쓰기 · 🥄숟가락 땅굴 · 🎈풍선 · 🚪문 고르기 · 🤸파쿠르)이 나오고, 성공하면 바로 탈옥! <b>🏝️ 섬</b>: 레모네이드를 받고 1턴 휴식. <b>🚌 버스</b>: 원하는 칸으로 무료 이동 (가장 가까운 길: 대각선·뒤로).</li>
   <li>출발지를 지나거나 도착하면 월급 <b>100만원</b>!</li>
   <li>행운 카드는 23종 중 무작위! 🥄숟가락(15%, 땅을 파면 1원~5000만원),🎰복권(10%), 🏆랜드마크(15%), 🤬책상 뒤집기(1%), ☢️핵폭탄(1%), ☠️즉사(5%), 👻앞으로 가라고?거절!(10%), 🤑나는 부자가 될 거야(10%), 💰모두에게 1억 주기(0.5%), 🌀도르마무!(모두 출발지로, 월급 없음, 20%), 🔄나도 1등할거야!(1등↔꼴등 돈 바꾸기, 10%), 🌈내가 도와줄게!!!!!!!(원할 때 주사위 3개, 20%), ⏸타임스톱(나만 2번 더 굴리기, 35%), ⏪급할수록 돌아가야되(3~1000칸) 등</li>
-  <li><b>😈 악마 모드</b> (3번 방): 모두의 턴이 지날 때마다 10% 확률로 발동! 땅이 검은색·빨간색으로 바뀌고 나가는 돈(통행료·세금·벌금·땅·건물·인수)이 1.5배. 행운 카드는 안 좋은 카드(즉사·핵폭탄·책상 뒤집기 제외)가 60%, <b>✨정화!</b>가 40% — 정화!가 나오면 원래 모드로 돌아가요.</li>
+  <li><b>😈 악마 모드</b> (3번 방): 모두의 턴이 지날 때마다 10% 확률로 발동! 판이 어두워지고 땅이 검은색·빨간색으로 바뀌며, 마닐라·오타와·런던도 행운 카드 칸이 돼요(40칸 중 10칸).  나가는 돈(통행료·세금·벌금·땅·건물·인수)이 1.5배. 행운 카드는 안 좋은 카드(즉사·핵폭탄·책상 뒤집기 제외)가 60%, <b>✨정화!</b>가 40% — 정화!가 나오면 원래 모드로 돌아가요.</li>
   <li>🌮 타코는 [타코 먹기]로 +10만원, 🍋 레모네이드는 [레모네이드 마시기]로 +5만원, 🥄 숟가락은 [숟가락으로 땅 파기]로 1원~5000만원!</li>
   <li>💼 직업(로비 상점에서 구매): 🐣뉴비 · 💼회사원(월급×1.35) · 🥄흙수저(복권·타코 등 돈×2) · 🤡광대(내 카드가 모두에게) · 🎅산타(10% 주사위×2) · 📹유튜버(누가 굴릴 때 20% 50만원) · 🛒마트 직원(딱 7단계(마트) 건물이 있으면 매 턴 70만원) · 💰금수저(버는 돈·잃는 돈 ×2). 컴퓨터는 무작위 직업!</li>
   <li>🪙 코인: 1등 100코인, 나머지는 꼴등 10코인부터 순위가 하나 오를 때마다 +10코인. 로비 상점에서 꾸미기를 살 수 있어요.</li>
@@ -1843,17 +1844,23 @@ async function sendToJail(p) {
 // =====================================================================
 //  도착 처리
 // =====================================================================
-// 🚔 이 번호의 방에서 하는 게임은 어느 칸에 멈춰도 전부 감옥
-const ALL_JAIL_ROOM = 5;
-let allJail = false;
 // 😈 이 번호의 방(초록 문)에서 하는 게임은 라운드가 끝날 때마다 10% 확률로 악마 모드가 됨
 const DEMON_ROOM = 3, DEMON_CHANCE = 0.1, DEMON_PAY_MUL = 1.5;
 let demonRoom = false, demonMode = false;
 // 악마 모드에서는 나가는 돈이 모두 1.5배
 const demonMul = () => demonMode ? DEMON_PAY_MUL : 1;
 const demonCost = x => Math.round(x * demonMul());
+// 😈 악마 모드에서는 이 도시 3칸도 행운 카드 칸이 됨 → 40칸 중 10칸이 행운 카드
+const DEMON_CHANCE_TILES = [4, 19, 36];
+const isChanceTile = i => TILES[i].type === 'chance' || (demonMode && DEMON_CHANCE_TILES.includes(i));
+let demonChanceTex = null;
 function setDemonMode(on) {
   demonMode = on;
+  // 바뀌는 칸 그림을 '행운 카드'로 (풀리면 원래 도시 그림으로)
+  if (!demonChanceTex) demonChanceTex = makeTileTexture({type: 'chance'});
+  DEMON_CHANCE_TILES.forEach(i => { const o = tileObjs[i]; if (!o.origMap) o.origMap = o.labMat.map; o.labMat.map = on ? demonChanceTex : o.origMap; o.labMat.needsUpdate = true; });
+  // 판 전체를 어둡게
+  hemi.intensity = on ? 0.22 : 0.75; sun.intensity = on ? 0.35 : 0.75; sun.color.set(on ? 0xff6b6b : 0xfff4e0);
   TILES.forEach((t, i) => updateTile(i));
   let el = $('#demonFx');
   if (!el) { el = document.createElement('div'); el.id = 'demonFx'; el.innerHTML = '<div class="dm">😈 악마 모드 · 나가는 돈 1.5배 · ✨정화! 카드가 나오면 풀려요</div>'; document.body.appendChild(el); }
@@ -1863,7 +1870,7 @@ function setDemonMode(on) {
 async function land(p) {
   if (gameOver || p.bankrupt) return;
   const t = TILES[p.pos]; updateUI();
-  if (allJail) { addLog(`🚔 ${nm(p)} ${t.name}에 멈췄지만… 여기도 감옥!`); await sendToJail(p); updateUI(); return; }
+  if (t.type !== 'chance' && isChanceTile(p.pos)) { await drawChance(p); updateUI(); return; } // 😈 악마 모드에서 행운 카드 칸이 된 도시
   switch (t.type) {
     case 'city': case 'tour': await handleProperty(p, t); break;
     case 'chance': await drawChance(p); break;
@@ -2289,10 +2296,10 @@ function setActive(p) {
   updateUI();
 }
 // =====================================================================
-//  🚔 탈옥 미션 (감옥 턴마다 50% 확률로 5개 중 하나가 등장)
+//  🚔 탈옥 미션 (감옥 턴마다 항상 5개 중 하나가 등장)
 //  미션이 시작되면 게임판을 떠나 '미션 공간'(따로 만든 3D 장소)으로 이동 → 끝나면 게임판으로 돌아옴
 // =====================================================================
-const JAIL_MISSION_CHANCE = 0.5;
+const JAIL_MISSION_CHANCE = 1; // 감옥 턴마다 항상 탈옥 미션
 const GIRAFFE = '내가 그린 긴 기린 그림이야!';
 const BALLOON_TOTAL = 25, BALLOON_NEED = 20; // 풍선 25개 중 20개 이상 터뜨리면 성공
 const MISSIONS = [
@@ -2876,7 +2883,7 @@ async function takeTurn(p, bonus = false) {
   }
   let doubles = 0;
   rollAgain = 0;
-  // 🚔 감옥 턴마다 50% 확률로 탈옥 미션 등장 → 성공하면 바로 풀려나서 이번 턴에 주사위를 굴림
+  // 🚔 감옥 턴마다 항상 탈옥 미션 등장 → 성공하면 바로 풀려나서 이번 턴에 주사위를 굴림
   if (p.jail > 0 && !bonus && grand() < JAIL_MISSION_CHANCE) {
     const m = MISSIONS[Math.floor(grand() * MISSIONS.length)];
     addLog(`🚔 ${nm(p)} <b>미션 클리어하기 (탈옥 가능)</b> 등장! ${m.e} ${m.n}`);
@@ -3263,7 +3270,6 @@ function startGame(cfg, net) {
   NET = net;
   maxRounds = cfg.maxRounds || Infinity;
   SPEED = cfg.speed || 1;
-  allJail = !!cfg.allJail;
   demonRoom = !!cfg.demon; demonMode = false;
   if (net) seedRng(cfg.seed);
   players = cfg.players.map((c, i) => ({
@@ -3278,7 +3284,6 @@ function startGame(cfg, net) {
   hideLobby(); cam.theta = 0.42; cam.phi = 0.88; cam.r = 25;
   addLog(`게임 시작! 시작 자금 ${fmt(START_CASH)}`);
   if (net) { const me = players.find(isLocal); toast(`🌐 온라인 게임 시작!${me ? ` 나는 ${me.name}` : ''}`); }
-  if (allJail) { addLog(`🚔 <b>${ALL_JAIL_ROOM}번 방 특별 규칙</b>: 어느 칸에 멈춰도 전부 감옥!`); setTimeout(() => toast(`🚔 ${ALL_JAIL_ROOM}번 방: 어디에 멈춰도 전부 감옥!`), 2000); }
   if (demonRoom) { addLog(`😈 <b>${DEMON_ROOM}번 방 특별 규칙</b>: 모두의 턴이 지날 때마다 10% 확률로 악마 모드! (✨정화! 카드로 해제)`); setTimeout(() => toast(`😈 ${DEMON_ROOM}번 방: 악마 모드가 찾아올 수 있어요!`), 2600); }
   updateUI();
   gameLoop();
@@ -3871,7 +3876,7 @@ function startRoomGame() {
   const ps = r.members.map((m, i) => ({name: m.name, ai: false, color: pickColor(m.color), hat: m.hat, job: m.job, shape: m.shape, ctrl: m.id, me: i === 0}));
   let ai = 0;
   while (ps.length < r.max) ps.push({name: AI_NAMES[ai++] || '컴퓨터', ai: true, color: pickColor(null), hat: null, job: randomJob(), ctrl: null});
-  const cfg = {maxRounds: r.rounds, speed: 1, seed: Math.floor(Math.random() * 2147483647), players: ps, allJail: r.k === ALL_JAIL_ROOM, demon: r.k === DEMON_ROOM};
+  const cfg = {maxRounds: r.rounds, speed: 1, seed: Math.floor(Math.random() * 2147483647), players: ps, demon: r.k === DEMON_ROOM};
   // 받는 쪽에서는 me 표시를 쓰지 않음 (온라인은 연결 주소로 나를 찾음)
   for (const g of r.guests.values()) try { g.conn.send({t: 'start', cfg}); } catch (e) {}
   startGame(cfg, {me: r.id, hostId: r.id, isHost: true,
@@ -3925,7 +3930,6 @@ function renderRoomPanel(d) {
   lastPanelKey = key;
   const H = d.isHost;
   el.innerHTML = `<h3>🚪 방 ${d.k} ${H ? '<span class="tag" style="background:#78350f;color:#fde68a">👑 내가 방장</span>' : ''}</h3>
-    ${d.k === ALL_JAIL_ROOM ? '<div class="netMsg" style="margin-top:0;color:#fca5a5;font-weight:800">🚔 특별 규칙: 이 방은 어느 칸에 멈춰도 전부 감옥!</div>' : ''}
     ${d.k === DEMON_ROOM ? '<div class="netMsg" style="margin-top:0;color:#fca5a5;font-weight:800">😈 악마 모드 방: 모두의 턴이 지날 때마다 10% 확률로 악마 모드! (나가는 돈 1.5배, ✨정화! 카드로 해제)</div>' : ''}
     <div class="timer" id="roomTimer">⏱ ${d.left}</div>
     <div class="netMsg" id="roomMsg" style="margin-top:0">${full ? '모두 모였어요! 곧 시작합니다 🎉' : `${d.left}초 뒤 자동 시작 · 빈 자리는 AI가 채워요`}</div>
